@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Request to Book | iWantMiami</title>
+<meta name="description" content="Request to book The Verdant or The Monarch directly with iWantMiami. Your card is saved for the request and you are notified when the team approves it.">
+<link rel="canonical" href="https://iwantmiami.netlify.app/checkout">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F4A3C">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta property="og:title" content="Request to Book | iWantMiami">
+<meta property="og:description" content="Request to book The Verdant or The Monarch directly with iWantMiami. Your card is saved for the request and you are notified when the team approves it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iwantmiami.netlify.app/checkout">
+<meta property="og:image" content="https://iwantmiami.netlify.app/images/hero-monarch.jpg">
+<meta property="og:site_name" content="iWantMiami">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Request to Book | iWantMiami">
+<meta name="twitter:description" content="Request to book The Verdant or The Monarch directly with iWantMiami. Your card is saved for the request and you are notified when the team approves it.">
+<meta name="twitter:image" content="https://iwantmiami.netlify.app/images/hero-monarch.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="preconnect" href="https://pay.guesty.com">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Request to Book | iWantMiami","url":"https://iwantmiami.netlify.app/checkout"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="iWantMiami home">
+      <img src="/images/logo.png" alt="iWantMiami, Luxury Stays, Lasting Memories" width="900" height="286">
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="/#homes">Our Homes</a>
+      <a href="/#explore">Explore Miami</a>
+      <a href="/#about">About</a>
+      <a href="/#faqs">FAQs</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="wrap confirm" id="confirmation" hidden>
+    <p class="eyebrow">Request received</p>
+    <h1 class="display" id="confirm-title">Your request is in</h1>
+    <p id="confirm-status"></p>
+    <p id="confirm-code"></p>
+    <p id="confirm-dates"></p>
+    <p id="confirm-body"></p>
+    <a class="btn" href="/">Back to iWantMiami</a>
+  </section>
+  <div class="wrap checkout" id="checkout-flow">
+    <p class="crumb"><a id="back-home" href="/">Back to iWantMiami</a></p>
+    <p class="eyebrow">Request to Book</p>
+    <h1 class="display" id="checkout-title">Request to Book</h1>
+    <p id="choose-note">Open <a href="/verdant">The Verdant</a> or <a href="/monarch">The Monarch</a>, choose your dates, and continue here to request the stay.</p>
+    <p id="config-note" class="form-error" role="status" hidden></p>
+    <div class="checkout-layout">
+      <div class="checkout-main">
+        <form id="guest-form" novalidate>
+          <section class="block">
+            <h2>Your details</h2>
+            <div class="stack-field">
+              <label for="guest-first">First name</label>
+              <input id="guest-first" name="firstName" autocomplete="given-name" required>
+            </div>
+            <div class="stack-field">
+              <label for="guest-last">Last name</label>
+              <input id="guest-last" name="lastName" autocomplete="family-name" required>
+            </div>
+            <div class="stack-field">
+              <label for="guest-email">Email</label>
+              <input id="guest-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="stack-field">
+              <label for="guest-phone">Phone</label>
+              <input id="guest-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 305 555 0100" required>
+            </div>
+            <div class="stack-field">
+              <label for="guest-notes">Message (optional)</label>
+              <textarea id="guest-notes" name="notes" maxlength="1000" placeholder="Pet count, arrival time, or anything the team should know."></textarea>
+            </div>
+          </section>
+          <section class="block">
+            <h2>Card</h2>
+            <p class="fineprint">Request to Book. Your card is authorized and saved for this request, and you will be notified once the iWantMiami team approves. Card details never touch iWantMiami servers. They stay in GuestyPay's secure form.</p>
+            <div id="card-form"></div>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+            <button class="btn" id="submit-request" type="submit">Request to Book <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </section>
+        </form>
+      </div>
+      <aside class="book-card" aria-label="Price">
+        <h2>Your stay</h2>
+        <div class="stack-field">
+          <label for="stay-checkin">Check in</label>
+          <input id="stay-checkin" type="date" required>
+        </div>
+        <div class="stack-field">
+          <label for="stay-checkout">Check out</label>
+          <input id="stay-checkout" type="date" required>
+        </div>
+        <div class="stack-field">
+          <label for="stay-guests">Guests</label>
+          <select id="stay-guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option><option value="11">11 guests</option><option value="12">12 guests</option></select>
+        </div>
+        <div class="stack-field">
+          <label for="stay-coupon">Coupon (optional)</label>
+          <input id="stay-coupon" type="text" maxlength="40" autocomplete="off">
+        </div>
+        <p id="quote-status" class="fineprint" hidden></p>
+        <div id="quote-breakdown"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/images/logo-light.png" alt="iWantMiami, Luxury Stays, Lasting Memories" width="900" height="286" loading="lazy">
+        <p>Curated private homes in Miami.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/#homes">Our Homes</a>
+        <a href="/#faqs">FAQs</a>
+        <a href="https://iwantmiami-guide.netlify.app/" rel="noopener noreferrer">Explore Miami</a>
+        <a href="/#contact">Contact</a>
+        <a href="/#about">About Us</a>
+        <a href="/#book">Book Direct</a>
+      </nav>
+      <div class="footer-contact">
+        <span>CONTACT</span>
+        <a href="mailto:support@iwantmiami.com">support@iwantmiami.com</a>
+      </div>
+    </div>
+    <p class="footer-legal">© <span id="year">2026</span> iWantMiami. All rights reserved.</p>
+  </div>
+</footer>
+<script src="https://pay.guesty.com/tokenization/v3/init.js" defer></script>
+<script src="/js/site-config.js"></script>
+<script type="module" src="/js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# TypeScript functions are bundled with esbuild. Runtime secrets are NOT read from
+# this file. Set GUESTY_BE_CLIENT_ID and GUESTY_BE_CLIENT_SECRET in the Netlify UI
+# or with `netlify env:set`, with a scope that includes Functions.
+[functions]
+  node_bundler = "esbuild"
+
+[dev]
+  framework = "#static"
+  publish = "dist"
+  port = 8888
+
+# Directory indexes. Pretty URLs also serve these paths; the rewrites keep
+# /verdant, /monarch, and /checkout working if pretty URLs are off.
+[[redirects]]
+  from = "/verdant"
+  to = "/verdant/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/monarch"
+  to = "/monarch/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/checkout"
+  to = "/checkout/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://pay.guesty.com https://js.stripe.com https://*.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://assets.guesty.com https://res.cloudinary.com; frame-src https://pay.guesty.com https://js.stripe.com https://*.stripe.com https://hooks.stripe.com; connect-src 'self' https://pay.guesty.com https://*.guesty.com https://api.stripe.com https://*.stripe.com"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

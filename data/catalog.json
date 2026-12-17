@@ -1,0 +1,820 @@
+{
+  "verifiedOn": "2026-12-17",
+  "supportEmail": "support@iwantmiami.com",
+  "currency": "USD",
+  "minNights": 2,
+  "maxNights": 90,
+  "minimumAge": 21,
+  "checkInTime": "16:00",
+  "checkOutTime": "11:00",
+  "maxGuests": 12,
+  "fees": [
+    {
+      "name": "Damage Waiver Fee",
+      "type": "DAMAGE_WAIVER",
+      "amount": 80,
+      "per": "stay",
+      "bookingEngine": true,
+      "note": null
+    },
+    {
+      "name": "Early Check-In Fee",
+      "type": "EARLY_CHECK_IN",
+      "amount": 100,
+      "per": "stay",
+      "bookingEngine": false,
+      "note": "Subject to availability upon request"
+    },
+    {
+      "name": "Late Checkout Fee",
+      "type": "LATE_CHECKOUT",
+      "amount": 100,
+      "per": "stay",
+      "bookingEngine": false,
+      "note": "Subject to availability upon request"
+    },
+    {
+      "name": "Pet Fee",
+      "type": "PET",
+      "amount": 150,
+      "per": "pet per stay",
+      "bookingEngine": true,
+      "note": null
+    }
+  ],
+  "taxes": [
+    {
+      "name": "Florida State Sales Tax",
+      "percent": 6,
+      "type": "LOCAL_TAX"
+    },
+    {
+      "name": "Miami Dade Surtax",
+      "percent": 1,
+      "type": "CITY_TAX"
+    },
+    {
+      "name": "Miami Dade Convention and Tourist Tax",
+      "percent": 6,
+      "type": "TOURISM_TAX"
+    }
+  ],
+  "listings": [
+    {
+      "slug": "verdant",
+      "listingId": "6ad2dbc52015c00012f91eaf",
+      "name": "The Verdant",
+      "title": "Walk to Design District | 6BR Pool | Sleeps 12",
+      "path": "/verdant",
+      "propertyType": "House",
+      "roomType": "Entire home",
+      "bedrooms": 6,
+      "bathrooms": 4.5,
+      "accommodates": 12,
+      "areaSquareFeet": 4500,
+      "minimumAge": 21,
+      "checkInTime": "16:00",
+      "checkOutTime": "11:00",
+      "minNights": 2,
+      "maxNights": 90,
+      "poolLabel": "Private Pool",
+      "cardBlurb": "A stylish, spacious retreat surrounded by lush greenery. Perfect for families and groups seeking comfort, privacy, and the ultimate Miami experience.",
+      "cardImage": "/images/verdant.jpg",
+      "cardImageAlt": "The Verdant, modern two-story home with lit pool and loungers at sunset",
+      "ogImage": "/images/verdant.jpg",
+      "localPhotos": [
+        {
+          "url": "/images/verdant.jpg",
+          "alt": "The Verdant, modern two-story home with lit pool and loungers at sunset"
+        }
+      ],
+      "highlights": [
+        "Private pool, outdoor kitchen, and BBQ in a fenced yard",
+        "Two king suites, each with a private bath",
+        "About a 10-minute walk to the Design District",
+        "Driveway parking for 3 cars",
+        "Pets welcome"
+      ],
+      "rooms": [
+        {
+          "name": "Primary suite",
+          "bed": "King bed",
+          "notes": "Private balcony and ensuite bath"
+        },
+        {
+          "name": "King suite",
+          "bed": "King bed",
+          "notes": "Ensuite bath"
+        },
+        {
+          "name": "Bedroom 3",
+          "bed": "Full bed",
+          "notes": "Balcony"
+        },
+        {
+          "name": "Bedroom 4",
+          "bed": "Full bed",
+          "notes": "Balcony"
+        },
+        {
+          "name": "Bedroom 5",
+          "bed": "Queen bed",
+          "notes": ""
+        },
+        {
+          "name": "Bedroom 6",
+          "bed": "Queen bed",
+          "notes": ""
+        }
+      ],
+      "bathNote": "4 full baths and 1 half bath.",
+      "metaDescription": "The Verdant is a 4,500 sq ft, 6-bedroom, 4.5-bath home with a private pool in Buena Vista, a short walk from the Miami Design District. Sleeps 12. Book direct with iWantMiami.",
+      "petsAllowed": true,
+      "selfCheckIn": true,
+      "neighborhood": "Buena Vista, Miami",
+      "publicDescription": {
+        "summary": "Walk 10 minutes to the Design District's restaurants and boutiques, then come back to your own private pool. The Verdant is a 4,500 sq ft, 6-bedroom, 4.5-bath home in Buena Vista with two king suites with private baths, three bedroom balconies, an outdoor kitchen and BBQ, and a fenced backyard with ping-pong and shuffleboard. Jungle Plaza is about a 5-minute walk; Wynwood and Midtown are a short ride. Parking for 3 cars, self check-in, and pets welcome.",
+        "space": "A big, light-filled 4,500 sq ft home made for groups who want room to spread out and still end up together by the pool.\n\nWHERE EVERYONE SLEEPS (one bed per room)\n• Primary suite: king bed, private balcony, ensuite bath\n• King suite: king bed, ensuite bath\n• Bedroom 3: full bed, balcony\n• Bedroom 4: full bed, balcony\n• Bedroom 5: queen bed\n• Bedroom 6: queen bed\n4 full baths + 1 half bath.\nBest for couples and families: 12 guests means every bed is shared.\n\nOUTSIDE\nA private pool with loungers, a covered patio, an outdoor kitchen with BBQ, outdoor dining for the whole crew, and a fully fenced yard.\n\nINSIDE\nA well-stocked kitchen, open living and dining areas, TVs in the bedrooms and living room, a sound system, plus shuffleboard, ping-pong and board games for nights in.",
+        "access": "The entire house and yard are yours: pool, patio, outdoor kitchen, dining and lounge areas, plus driveway parking for 3 cars (free street parking too). Self check-in with a keypad; we send your arrival details and personal code before check-in. A few closets and equipment rooms stay locked for housekeeping.",
+        "neighborhood": "The Verdant is on a quiet residential street in Buena Vista, one of Miami's most central neighborhoods. Walk to Jungle Plaza (about 5 min) and the Design District's restaurants, galleries and boutiques (about 10 min).\nApproximate drive times: Midtown 5 min • Wynwood Walls 5–10 min • Downtown / Bayside 10–15 min • Brickell 15 min • South Beach 15–20 min.\nDrive times are approximate and depend on traffic.",
+        "transit": "A car or rideshare is recommended for exploring Miami. Uber and Lyft are widely available, and the home's central location provides convenient access to the Design District, Midtown, Wynwood, Downtown Miami, Brickell, and Miami Beach. Free driveway parking is available for up to 3 vehicles, with additional street parking where permitted.",
+        "notes": "• The home has stairs, which may be difficult for guests with limited mobility.\n• All-electric home with no gas appliances.\n• The person booking must be 21+. Max 12 guests; no parties or events.\n• A quiet residential street: quiet hours are 10 PM–9 AM, and the pool and yard close at 10 PM.\n• Please supervise kids at the pool; there's no lifeguard.\n• Pets welcome: add them to your reservation (pet fee applies).\n• Exterior cameras cover the front entry and backyard/pool only; no indoor cameras. A noise monitor measures volume only, with no audio recording.\n• Starter coffee and household supplies are provided. Pool and garden service may stop by during your stay.",
+        "interactionWithGuests": "Your stay is private and self check-in. The iWantMiami team is a message away at support@iwantmiami.com and usually replies within an hour, whether you need a restaurant recommendation or something in the house needs attention."
+      },
+      "houseRules": "No parties or unauthorized gatherings; only registered guests and approved visitors on the property. No smoking or vaping anywhere on the property, inside or outside. Please keep outdoor noise low out of respect for our neighbors. Children must be closely supervised around the pool at all times. No glass in or around the pool, and please don't adjust pool equipment. Pets must be on the reservation; clean up after them, keep them off beds and furniture, and don't leave them unattended unless crated. Do not tamper with, cover or disable exterior cameras, Wi-Fi or other property equipment.",
+      "amenities": [
+        "Air conditioning",
+        "BBQ grill",
+        "Baking sheet",
+        "Balcony",
+        "Barbeque utensils",
+        "Bathtub",
+        "Bed linens",
+        "Blender",
+        "Board games",
+        "Body soap",
+        "Clothing storage",
+        "Coffee",
+        "Coffee maker",
+        "Conditioner",
+        "Cookware",
+        "Dining table",
+        "Dishes and silverware",
+        "Dishwasher",
+        "Dryer",
+        "Essentials",
+        "Family/kid friendly",
+        "Fire extinguisher",
+        "First aid kit",
+        "Free parking on premises",
+        "Free parking on street",
+        "Freezer",
+        "Garden or backyard",
+        "Hair dryer",
+        "Hangers",
+        "Heating",
+        "Hot water",
+        "Internet",
+        "Iron",
+        "Kettle",
+        "Kitchen",
+        "Microwave",
+        "Mini fridge",
+        "Museums",
+        "Outdoor kitchen",
+        "Outdoor pool",
+        "Outdoor seating (furniture)",
+        "Oven",
+        "Patio or balcony",
+        "Pets allowed",
+        "Ping pong table",
+        "Private entrance",
+        "Private pool",
+        "Refrigerator",
+        "Room-darkening shades",
+        "Shampoo",
+        "Shopping",
+        "Shower gel",
+        "Smoke detector",
+        "Sound system",
+        "Stereo system",
+        "Stove",
+        "Suitable for children (2-12 years)",
+        "Suitable for infants (under 2 years)",
+        "Swimming pool",
+        "TV",
+        "Toaster",
+        "Towels provided",
+        "Washer",
+        "Wine glasses",
+        "Wireless Internet"
+      ],
+      "pricing": {
+        "currency": "USD",
+        "basePrice": 1195,
+        "weekendBasePrice": 1495,
+        "weekendDays": [
+          "Friday",
+          "Saturday"
+        ],
+        "cleaningFee": 495
+      },
+      "taxes": [
+        {
+          "name": "Florida State Sales Tax",
+          "percent": 6,
+          "type": "LOCAL_TAX"
+        },
+        {
+          "name": "Miami Dade Surtax",
+          "percent": 1,
+          "type": "CITY_TAX"
+        },
+        {
+          "name": "Miami Dade Convention and Tourist Tax",
+          "percent": 6,
+          "type": "TOURISM_TAX"
+        }
+      ],
+      "photos": [
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/812f14b7-7213-4c-kYm7U",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/812f14b7-7213-4c-kYm7U",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/432bf015-d72a-45-ulHK4",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/432bf015-d72a-45-ulHK4",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/5d4f1eb5-84ea-4f-84FVY",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/5d4f1eb5-84ea-4f-84FVY",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/36f49cb5-bda1-40-XO8rW",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/36f49cb5-bda1-40-XO8rW",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/51615878-41e9-4c-S2Pmc",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/51615878-41e9-4c-S2Pmc",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/44481560-8b0a-4e--z28y",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/44481560-8b0a-4e--z28y",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/bd99073e-ace3-46-HLETR",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/bd99073e-ace3-46-HLETR",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/f52dc972-a88b-44-wn55j",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/f52dc972-a88b-44-wn55j",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/b3f58194-1a7d-4c-2uLZ6",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/b3f58194-1a7d-4c-2uLZ6",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/90ac4351-a9cc-46-lbXgK",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/90ac4351-a9cc-46-lbXgK",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/b12b7be8-f513-46-VgaN0",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/b12b7be8-f513-46-VgaN0",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/c97983fa-4438-46-ij1dR",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/c97983fa-4438-46-ij1dR",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/0219d9a2-036d-47-picWt",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/0219d9a2-036d-47-picWt",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/37e21aae-00e0-4c-eBxWQ",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/37e21aae-00e0-4c-eBxWQ",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/3b9af056-9de2-43-mtzTV",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/3b9af056-9de2-43-mtzTV",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/5e4ca31e-c18f-4e-RDUJe",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/5e4ca31e-c18f-4e-RDUJe",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/95aa9a75-0be9-42-WKddC",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/95aa9a75-0be9-42-WKddC",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/0af9dc18-255e-4e-GMXES",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/0af9dc18-255e-4e-GMXES",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/09c7e068-9831-4a-Ryact",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/09c7e068-9831-4a-Ryact",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/5ef32659-7c27-46-m1jlR",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/5ef32659-7c27-46-m1jlR",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/6264f6ed-834f-43-6fMyr",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/6264f6ed-834f-43-6fMyr",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/1d7e7ad5-0e76-4d-wYySx",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/1d7e7ad5-0e76-4d-wYySx",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/3b0aa770-cd42-4b-_s0YE",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/3b0aa770-cd42-4b-_s0YE",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/aef54eab-b0d0-4f-CnjDz",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/aef54eab-b0d0-4f-CnjDz",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/d09f60c1-14d6-46-dF0W0",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/d09f60c1-14d6-46-dF0W0",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/bcf5bc87-e74a-49-2Cibp",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/bcf5bc87-e74a-49-2Cibp",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/b3288de2-f235-46-Blirt",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/b3288de2-f235-46-Blirt",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/b8368217-94aa-4a-R9Mik",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/b8368217-94aa-4a-R9Mik",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/5e11d2b9-ab20-4a-g03aU",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/5e11d2b9-ab20-4a-g03aU",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/3ec6de71-c9d3-45-SCYcI",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/3ec6de71-c9d3-45-SCYcI",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/cb14648d-b8d6-47-rjpAw",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/cb14648d-b8d6-47-rjpAw",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/82b8139e-e975-48-11hYq",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/82b8139e-e975-48-11hYq",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/4f9d5acf-f3b5-4b-VikEB",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/4f9d5acf-f3b5-4b-VikEB",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/ea5e7b6e-c288-4f-I4IKg",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/ea5e7b6e-c288-4f-I4IKg",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/812d81c5-ec82-41-EWgEF",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/812d81c5-ec82-41-EWgEF",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/ad1ddd44-214c-4e-pKYDT",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/ad1ddd44-214c-4e-pKYDT",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/cd9fafa0-09b1-41-Znn2N",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/cd9fafa0-09b1-41-Znn2N",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/bba4ac55-ebc2-47-xBiN3",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/bba4ac55-ebc2-47-xBiN3",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/36e75830-3f09-46-2-CQm",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/36e75830-3f09-46-2-CQm",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/88b44440-b593-49-49UVj",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/88b44440-b593-49-49UVj",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/7e2cc376-829a-4c-DvUuv",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/7e2cc376-829a-4c-DvUuv",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/59a11ac2-d741-4b-9-JqF",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/59a11ac2-d741-4b-9-JqF",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/829b6a6a-7e54-46-mwkRs",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/829b6a6a-7e54-46-mwkRs",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/27e83f0b-bd5f-4d-mUwNa",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/27e83f0b-bd5f-4d-mUwNa",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/6a33b6a8-336b-46-gcQ86",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/6a33b6a8-336b-46-gcQ86",
+          "caption": ""
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/0b015076-5081-41-3ZaOq",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/listing_images_s3/production/property-photos/37a28ad4513bd5989d41768c5ae03c82628696845190db97/6ad2dbc52015c00012f91eaf/0b015076-5081-41-3ZaOq",
+          "caption": ""
+        }
+      ],
+      "reviews": [
+        {
+          "listingSlug": "verdant",
+          "listingName": "The Verdant",
+          "reviewerFirstName": "Michael",
+          "rating": 5,
+          "date": "2026-11-16",
+          "text": "Amazing property, well stocked, and great location. Responsive and accommodative host.",
+          "hostResponse": "Thank you, Michael! It was a pleasure hosting you and your group. Happy you enjoyed the property and its location, and truly appreciate your kind words!",
+          "categoryRatings": {
+            "cleanliness": 5,
+            "accuracy": 5,
+            "checkin": 5,
+            "communication": 5,
+            "location": 5,
+            "value": 5
+          },
+          "verified": true
+        }
+      ],
+      "paymentProviderId": "6adf32ef5bfd3c8686bb5caa"
+    },
+    {
+      "slug": "monarch",
+      "listingId": "6aa042bac6d5600013646839",
+      "name": "The Monarch",
+      "title": "Heated Pool + Pool Table | 4 King Beds | Sleeps 12",
+      "path": "/monarch",
+      "propertyType": "House",
+      "roomType": "Entire home",
+      "bedrooms": 5,
+      "bathrooms": 3.5,
+      "accommodates": 12,
+      "areaSquareFeet": 2500,
+      "minimumAge": 21,
+      "checkInTime": "16:00",
+      "checkOutTime": "11:00",
+      "minNights": 2,
+      "maxNights": 90,
+      "poolLabel": "Heated Pool",
+      "cardBlurb": "A modern, elegant escape with a heated pool and expansive outdoor living. Ideal for relaxing, entertaining, and making unforgettable memories.",
+      "cardImage": "/images/monarch.jpg",
+      "cardImageAlt": "The Monarch, modern black home with heated pool and patio",
+      "ogImage": "/images/hero-monarch.jpg",
+      "localPhotos": [
+        {
+          "url": "/images/monarch.jpg",
+          "alt": "The Monarch, modern black home with heated pool and patio"
+        },
+        {
+          "url": "/images/hero-monarch.jpg",
+          "alt": "The Monarch's backyard with pool, loungers and dining terrace at sunset"
+        }
+      ],
+      "highlights": [
+        "Private pool, heated year-round",
+        "Pool table and a single-level layout",
+        "Four king beds plus a queen-over-queen bunk",
+        "Driveway parking for 3 cars",
+        "Pets welcome"
+      ],
+      "rooms": [
+        {
+          "name": "Primary suite",
+          "bed": "King bed",
+          "notes": "Private ensuite bath"
+        },
+        {
+          "name": "Bedroom 2",
+          "bed": "King bed",
+          "notes": ""
+        },
+        {
+          "name": "Bedroom 3",
+          "bed": "King bed",
+          "notes": ""
+        },
+        {
+          "name": "Bedroom 4",
+          "bed": "King bed",
+          "notes": ""
+        },
+        {
+          "name": "Bunk room",
+          "bed": "Queen-over-queen bunk",
+          "notes": "A good fit for kids or friends"
+        }
+      ],
+      "bathNote": "3 full baths and 1 half bath.",
+      "metaDescription": "The Monarch is a single-level 5-bedroom, 3.5-bath home in Buena Vista with a heated pool and pool table. Sleeps 12. Book direct with iWantMiami.",
+      "petsAllowed": true,
+      "selfCheckIn": true,
+      "neighborhood": "Buena Vista, Miami",
+      "publicDescription": {
+        "summary": "Heated pool, pool table and 4 king beds in leafy Buena Vista. The Monarch sleeps 12 on one level (4 kings plus a queen-over-queen bunk room), so couples don't draw straws for the good beds. Swim in the heated private pool, rack up a game on the pool table, then grill on the covered patio. When you head out, the Design District is 5 minutes away, Wynwood about 10, and South Beach 15–20. Free parking for 3 cars, self check-in, and pets welcome.",
+        "space": "A bright, single-level 2,500 sq ft home with high ceilings, bold Miami artwork and an open living area built for the whole group to hang out together.\n\nWHERE EVERYONE SLEEPS\n• Primary: king bed, private ensuite bath\n• Bedroom 2: king bed\n• Bedroom 3: king bed\n• Bedroom 4: king bed\n• Bunk room: queen-over-queen bunk, great for kids or friends\nSmart TVs in four bedrooms. 3 full baths + 1 half bath, so mornings move quickly.\n\nTHE BACKYARD\nThe private pool is heated year-round, with loungers, a covered patio with lounge seating, an outdoor dining table, a BBQ grill and colorful murals. The yard is fully fenced for privacy and pets. The pool itself has no gate or alarm, so children need an adult with them at all times.\n\nINSIDE\nA full kitchen with a dishwasher for group dinners, a Keurig for slow mornings, a pool table for game night, washer and dryer, central AC, and room-darkening shades for sleeping in after a night out.",
+        "access": "The whole house is yours: every bedroom, the kitchen, the heated pool, the fenced backyard, the covered patio and the driveway (3 cars, plus free street parking). Self check-in with a smart lock, and we'll send arrival details before your stay. A few closets and equipment areas stay locked for housekeeping.",
+        "neighborhood": "The Monarch is located in Buena Vista, one of Miami's centrally located residential neighborhoods, just minutes from the Miami Design District, Wynwood, and Midtown.\n\nEnjoy easy access to world-class shopping, acclaimed restaurants, art galleries, nightlife, and Miami's most popular attractions while returning to the privacy of your own home and pool.\n\nApproximate Drive Times\n\n• Miami Design District — 5 minutes\n• Midtown Miami — 5–7 minutes\n• Wynwood Walls — 7–10 minutes\n• Downtown Miami / Bayside Marketplace — 10–15 minutes\n• Brickell City Centre — 15 minutes\n• Little Havana — 15 minutes\n• South Beach — 15–20 minutes\n\nNearby Dining & Entertainment\n\n• COTE Miami — approximately 5 minutes\n• Michael's Genuine — approximately 5 minutes\n• Mandolin Aegean Bistro — approximately 5 minutes\n• The Salty Donut — approximately 5–7 minutes\n• Coyo Taco — approximately 7–10 minutes\n• Lagniappe — approximately 7–10 minutes\n\nDrive times are approximate and vary depending on traffic.",
+        "transit": "The Monarch's central Miami location makes exploring the city convenient.\n\nUber and Lyft are widely available, and a car is recommended for visiting Miami Beach and attractions throughout the greater Miami area.\n\nComplimentary driveway parking accommodates up to 3 standard-sized vehicles. Additional street parking may be available where permitted. Please observe all posted parking signs and regulations.",
+        "notes": "• Pool safety: the pool is not fenced, gated or alarmed, and there's no lifeguard. Children must be supervised by an adult at all times in the backyard and around the pool.\n• Single-level home with no stairs inside, easy for guests with limited mobility.\n• All-electric home with no gas appliances.\n• A quiet residential street: quiet hours are 10 PM–9 AM, and the pool and yard close at 10 PM. No parties or events.\n• Pets welcome: add them to your reservation (pet fee applies).\n• Exterior cameras cover outdoor areas only; there are no cameras inside. Noise monitors measure volume only and don't record audio.\n• We stock starter toiletries, coffee and essentials. For longer stays you may want to pick up more.\n• Pool and garden service may stop by during your stay.",
+        "interactionWithGuests": "Your stay is private and self check-in. The iWantMiami team is a message away at support@iwantmiami.com and usually replies within an hour, whether you need a restaurant recommendation or something in the house needs attention."
+      },
+      "houseRules": "- No parties, events, or unauthorized gatherings.\n- Maximum occupancy: 12 registered guests.\n- Quiet hours: 10 PM–9 AM.\n- Pool and outdoor areas may only be used from 8 AM–10 PM.\n- No smoking or vaping anywhere on the property, inside or outside.\n- Children must be supervised around the pool at all times.\n- No glass containers in the pool area.\n- Do not tamper with pool equipment, security devices, or the alarm system.\n- Please respect our neighbors and keep noise to a minimum.\n- Pets are permitted only in accordance with the reservation's pet policy.",
+      "amenities": [
+        "Air conditioning",
+        "BBQ grill",
+        "Baking sheet",
+        "Barbeque utensils",
+        "Beach essentials",
+        "Bed linens",
+        "Board games",
+        "Body soap",
+        "Clothing storage",
+        "Coffee",
+        "Coffee maker",
+        "Conditioner",
+        "Cookware",
+        "Dining table",
+        "Dishes and silverware",
+        "Dishwasher",
+        "Dryer",
+        "Essentials",
+        "Extra pillows and blankets",
+        "Family/kid friendly",
+        "Fire extinguisher",
+        "First aid kit",
+        "Free parking on premises",
+        "Free parking on street",
+        "Freezer",
+        "Game room",
+        "Garden or backyard",
+        "Hair dryer",
+        "Hangers",
+        "Heating",
+        "Hot water",
+        "Ice maker",
+        "Internet",
+        "Iron",
+        "Kettle",
+        "Kitchen",
+        "Microwave",
+        "Museums",
+        "Outdoor pool",
+        "Outdoor seating (furniture)",
+        "Oven",
+        "Patio or balcony",
+        "Pets allowed",
+        "Pool table",
+        "Private entrance",
+        "Private pool",
+        "Refrigerator",
+        "Room-darkening shades",
+        "Shampoo",
+        "Shopping",
+        "Shower gel",
+        "Single level home",
+        "Smoke detector",
+        "Stove",
+        "Suitable for children (2-12 years)",
+        "Suitable for infants (under 2 years)",
+        "Swimming pool",
+        "TV",
+        "Towels provided",
+        "Washer",
+        "Wine glasses",
+        "Wireless Internet"
+      ],
+      "pricing": {
+        "currency": "USD",
+        "basePrice": 1095,
+        "weekendBasePrice": 1395,
+        "weekendDays": [
+          "Friday",
+          "Saturday"
+        ],
+        "cleaningFee": 495
+      },
+      "taxes": [
+        {
+          "name": "Florida State Sales Tax",
+          "percent": 6,
+          "type": "LOCAL_TAX"
+        },
+        {
+          "name": "Miami Dade Surtax",
+          "percent": 1,
+          "type": "CITY_TAX"
+        },
+        {
+          "name": "Miami Dade Convention and Tourist Tax",
+          "percent": 6,
+          "type": "TOURISM_TAX"
+        }
+      ],
+      "photos": [
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946269/production/6a6d0259e74af7870f6d073c/wod4hrotquzjkiwpggkt.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946269/production/6a6d0259e74af7870f6d073c/wod4hrotquzjkiwpggkt.jpg",
+          "caption": "Modern Home Exterior at Sunset"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946278/production/6a6d0259e74af7870f6d073c/ponlgcwx5k5mbukgmj5s.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946278/production/6a6d0259e74af7870f6d073c/ponlgcwx5k5mbukgmj5s.jpg",
+          "caption": "Heated Pool & Poolside Loungers at Sunset"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792857615/production/6a6d0259e74af7870f6d073c/umsaxgrmz55x5ryswvxn.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/v1792857615/production/6a6d0259e74af7870f6d073c/umsaxgrmz55x5ryswvxn.jpg",
+          "caption": "Private Pool & Luxury Outdoor Lounge at Sunset"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946281/production/6a6d0259e74af7870f6d073c/zhnmpmgnlmybpksentoz.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946281/production/6a6d0259e74af7870f6d073c/zhnmpmgnlmybpksentoz.jpg",
+          "caption": "Art-Filled Living Room & Open-Concept Dining"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946276/production/6a6d0259e74af7870f6d073c/ogup6jtkpjjutwpvu6k2.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946276/production/6a6d0259e74af7870f6d073c/ogup6jtkpjjutwpvu6k2.jpg",
+          "caption": "Covered Patio with Outdoor Dining & Pool Views"
+        },
+        {
+          "url": "https://assets.guesty.com/f/A1SU01M9NNJRKSAX0JFXSQMNZCG98N/v1",
+          "thumbnail": "https://assets.guesty.com/f/A1SU01M9NNJRKSAX0JFXSQMNZCG98N/v1/h200",
+          "caption": "Pool table & lounge area with curved seating"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1794717197/production/6a6d0259e74af7870f6d073c/dn8uruwnsim7bcgn8xen.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/t_default_thumb/v1794717197/production/6a6d0259e74af7870f6d073c/dn8uruwnsim7bcgn8xen.jpg",
+          "caption": "Game Space with a Pool Table"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946281/production/6a6d0259e74af7870f6d073c/adqvqvaysf80laoo77ql.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946281/production/6a6d0259e74af7870f6d073c/adqvqvaysf80laoo77ql.jpg",
+          "caption": "Designer Shuffleboard Table & Art Details"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946283/production/6a6d0259e74af7870f6d073c/djxb9kfectprglpvy6h4.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946283/production/6a6d0259e74af7870f6d073c/djxb9kfectprglpvy6h4.jpg",
+          "caption": "Open-Concept Kitchen & Breakfast Bar"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946285/production/6a6d0259e74af7870f6d073c/npfpgrl2h7fl2oj1y6ec.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946285/production/6a6d0259e74af7870f6d073c/npfpgrl2h7fl2oj1y6ec.jpg",
+          "caption": "Modern Kitchen with Spacious Island"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946288/production/6a6d0259e74af7870f6d073c/h8yhp8teionwe0pnmzuq.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946288/production/6a6d0259e74af7870f6d073c/h8yhp8teionwe0pnmzuq.jpg",
+          "caption": "Modern Living Room with Floor-to-Ceiling Windows"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946288/production/6a6d0259e74af7870f6d073c/jx3dh2cqdg3tegdovgar.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946288/production/6a6d0259e74af7870f6d073c/jx3dh2cqdg3tegdovgar.jpg",
+          "caption": "Stylish Half Bathroom with Artistic Accents"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946288/production/6a6d0259e74af7870f6d073c/ww8f6fetwvjqpvmpmiuq.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946288/production/6a6d0259e74af7870f6d073c/ww8f6fetwvjqpvmpmiuq.jpg",
+          "caption": "Stylish King Bedroom with Modern Decor"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946290/production/6a6d0259e74af7870f6d073c/uinw0xh89ujgbmtd7cee.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946290/production/6a6d0259e74af7870f6d073c/uinw0xh89ujgbmtd7cee.jpg",
+          "caption": "Elegant King Bedroom with Statement Artwork"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946290/production/6a6d0259e74af7870f6d073c/hvaojcjwm70xt1ocbmqg.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946290/production/6a6d0259e74af7870f6d073c/hvaojcjwm70xt1ocbmqg.jpg",
+          "caption": "Modern Bathroom with Bathtub & Shower"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946271/production/6a6d0259e74af7870f6d073c/ubumwhdi2ebkmtpcae9g.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946271/production/6a6d0259e74af7870f6d073c/ubumwhdi2ebkmtpcae9g.jpg",
+          "caption": "Queen-over-Queen Bunk Beds"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946272/production/6a6d0259e74af7870f6d073c/lkzkeuhvrlvewfist4r1.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946272/production/6a6d0259e74af7870f6d073c/lkzkeuhvrlvewfist4r1.jpg",
+          "caption": "Modern Bathroom with Walk-In Glass Shower"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946274/production/6a6d0259e74af7870f6d073c/n0gung4a45l9gk3mnm5d.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946274/production/6a6d0259e74af7870f6d073c/n0gung4a45l9gk3mnm5d.jpg",
+          "caption": "Spacious King Bedroom with Lounge Seating"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946274/production/6a6d0259e74af7870f6d073c/fr7ir0ow8ew94hbn1h6o.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946274/production/6a6d0259e74af7870f6d073c/fr7ir0ow8ew94hbn1h6o.jpg",
+          "caption": "Contemporary Bathroom with Walk-In Shower"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946276/production/6a6d0259e74af7870f6d073c/eglvcwyftgpj6cimyyr0.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946276/production/6a6d0259e74af7870f6d073c/eglvcwyftgpj6cimyyr0.jpg",
+          "caption": "Covered Patio with Direct Bedroom Access"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946277/production/6a6d0259e74af7870f6d073c/lfxasqze536r5wpbkmkz.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946277/production/6a6d0259e74af7870f6d073c/lfxasqze536r5wpbkmkz.jpg",
+          "caption": "Tropical Backyard Retreat with Private Pool"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946277/production/6a6d0259e74af7870f6d073c/alrwwzlen2muxuunediu.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946277/production/6a6d0259e74af7870f6d073c/alrwwzlen2muxuunediu.jpg",
+          "caption": "Unique Outdoor Art & Charming Vintage Carriage"
+        },
+        {
+          "url": "https://assets.guesty.com/image/upload/v1792946283/production/6a6d0259e74af7870f6d073c/sxbvgkiubmpr722pn9lj.jpg",
+          "thumbnail": "https://assets.guesty.com/image/upload/h_200,c_fit/v1792946283/production/6a6d0259e74af7870f6d073c/sxbvgkiubmpr722pn9lj.jpg",
+          "caption": "Private Front Yard with Landscaped Walkway"
+        },
+        {
+          "url": "https://assets.guesty.com/f/A1SU01M9NPSTWFA17JZB87QDRAGJTY/v1",
+          "thumbnail": "https://assets.guesty.com/f/A1SU01M9NPSTWFA17JZB87QDRAGJTY/v1/h200",
+          "caption": "Bedroom 5"
+        },
+        {
+          "url": "https://assets.guesty.com/f/A1SU01M9NPSQ2RWD79S0BGYE86KXKM/v1",
+          "thumbnail": "https://assets.guesty.com/f/A1SU01M9NPSQ2RWD79S0BGYE86KXKM/v1/h200",
+          "caption": "In-unit washer & dryer with beach towels"
+        },
+        {
+          "url": "https://assets.guesty.com/f/A1SU01M9WVNRJSKQKZJFJ0DA79692T/v1",
+          "thumbnail": "https://assets.guesty.com/f/A1SU01M9WVNRJSKQKZJFJ0DA79692T/v1/h200",
+          "caption": "Open-Concept Kitchen & Living Area"
+        }
+      ],
+      "reviews": [
+        {
+          "listingSlug": "monarch",
+          "listingName": "The Monarch",
+          "reviewerFirstName": "Shalwin",
+          "rating": 5,
+          "date": "2026-11-09",
+          "text": "Amazing host. Went above and beyond! Sparkles clean Airbnb, will definitely recommend! Fully stocked Airbnb. Was very impressed.",
+          "hostResponse": "Thank you so much Shalwin! It was a pleasure hosting you and your group! I’m really glad you enjoyed the house and appreciate your kind words. We’d love to welcome you back anytime you’re in Miami!",
+          "categoryRatings": {
+            "cleanliness": 5,
+            "accuracy": 5,
+            "checkin": 5,
+            "communication": 5,
+            "location": 5,
+            "value": 5
+          },
+          "verified": true
+        }
+      ],
+      "paymentProviderId": "6adf32ef5bfd3c8686bb5caa"
+    }
+  ]
+}
