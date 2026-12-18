@@ -248,6 +248,9 @@ h1, h2, h3 { text-wrap: balance; }
 .form-error:not([hidden]) { display: block; }
 .policy-title { margin: 18px 0 8px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; }
 .policy-list { margin: 0; padding-left: 18px; color: var(--ink-soft); }
+.policy-list li + li { margin-top: 8px; }
+.policy-label { display: block; color: var(--ink); font-weight: 500; line-height: 1.4; }
+.policy-detail { display: block; margin-top: 2px; max-width: 36em; font-size: 14px; line-height: 1.45; }
 
 /* Checkout */
 .checkout { padding-block: 36px 72px; }

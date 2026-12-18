@@ -6,7 +6,7 @@ import { reviewKey } from "../netlify/functions/lib/catalog.mts";
 import { groupAmenities } from "../scripts/amenities.mjs";
 import { reviewKey as browserKey } from "../site/js/reviews.js";
 import { extractPaymentMethodId } from "../site/js/payment.js";
-import { cancellationLabel } from "../site/js/format.js";
+import { cancellationExplanation, cancellationLabel, normalizeCancellationFee } from "../site/js/format.js";
 import { readStayParams } from "../site/js/dates.js";
 import { renderQuote } from "../site/js/quote-view.js";
 
@@ -135,6 +135,7 @@ test("cancellation policy codes render as labels on the quote", () => {
   assert.equal(cancellationLabel("SUPER-STRICT-60"), "Super strict (60 days)");
   assert.equal(cancellationLabel("long_term-stay"), "Long term stay");
   assert.equal(cancellationLabel("Semi-moderate"), "Semi-moderate");
+  assert.equal(cancellationLabel("non_refundable"), "Non-refundable");
   assert.equal(
     cancellationLabel("Free cancellation 5 days before check-in"),
     "Free cancellation 5 days before check-in",
@@ -142,15 +143,96 @@ test("cancellation policy codes render as labels on the quote", () => {
 
   const container = { innerHTML: "" };
   renderQuote(container, {
-    lineItems: [{ label: "Accommodation", amount: 100, type: "accommodation" }],
-    total: 100,
+    lineItems: [{ label: "Accommodation", amount: 250, type: "accommodation" }],
+    total: 250,
     currency: "USD",
     nights: 2,
     cancellationPolicy: ["semi_moderate"],
+    cancellationFee: 100,
   });
   assert.match(container.innerHTML, /Cancellation policy/);
   assert.match(container.innerHTML, /Semi-moderate/);
+  assert.match(
+    container.innerHTML,
+    /Free cancellation up to 5 days before check-in\. Cancellations within 5 days are non-refundable\./,
+  );
   assert.equal(container.innerHTML.includes("semi_moderate"), false);
+  assert.equal(container.innerHTML.includes("100"), false);
+});
+
+test("cancellation explanations follow Guesty's deadline and fee", () => {
+  const days = {
+    flex: 1,
+    flexible: 1,
+    semi_flexible: 2,
+    semi_moderate: 5,
+    moderate: 7,
+    firm: 14,
+    semi_strict: 30,
+    super_strict_30: 30,
+    strict: 60,
+    strict_60: 60,
+    super_strict_60: 60,
+    super_strict: 90,
+    strict_90: 90,
+  };
+  for (const [policy, count] of Object.entries(days)) {
+    const span = count === 1 ? "1 day" : `${count} days`;
+    const full = `Free cancellation up to ${span} before check-in. Cancellations within ${span} are non-refundable.`;
+    const half = `Free cancellation up to ${span} before check-in. Cancellations within ${span} are refunded 50%.`;
+    assert.equal(cancellationExplanation(policy, 100), full, policy);
+    assert.equal(cancellationExplanation(cancellationLabel(policy), 50), half, policy);
+    assert.equal(cancellationExplanation(policy, 100).includes(policy), false);
+  }
+
+  assert.equal(
+    cancellationExplanation("free", 100),
+    "Free cancellation until 2:00 PM on check-in day. Cancellations after 2:00 PM on check-in day are non-refundable.",
+  );
+  assert.equal(
+    cancellationExplanation("non_refundable", 50),
+    "There is no free cancellation window. Cancellations are refunded 50%.",
+  );
+  assert.equal(
+    cancellationExplanation("semi_moderate", null),
+    "Free cancellation up to 5 days before check-in. Cancellations within 5 days may not be fully refunded.",
+  );
+  assert.equal(
+    cancellationExplanation("Semi-moderate", "75%"),
+    "Free cancellation up to 5 days before check-in. Cancellations within 5 days may not be fully refunded.",
+  );
+  assert.equal(cancellationExplanation("semi_moderate", 75).includes("75"), false);
+  assert.equal(cancellationExplanation("long_term-stay", 100), "");
+  assert.equal(cancellationExplanation("Free cancellation 5 days before check-in", 100), "");
+  assert.equal(normalizeCancellationFee("100"), 100);
+  assert.equal(normalizeCancellationFee("50%"), 50);
+  assert.equal(normalizeCancellationFee("soon"), null);
+
+  const labeled = { innerHTML: "" };
+  renderQuote(labeled, {
+    lineItems: [{ label: "Accommodation", amount: 250, type: "accommodation" }],
+    total: 250,
+    currency: "USD",
+    nights: 2,
+    cancellationPolicy: ["Semi-moderate", "Free cancellation 5 days before check-in"],
+    cancellationFee: 50,
+  });
+  assert.match(labeled.innerHTML, /class="policy-label">Semi-moderate/);
+  assert.match(labeled.innerHTML, /Cancellations within 5 days are refunded 50%/);
+  assert.match(labeled.innerHTML, /Free cancellation 5 days before check-in/);
+  assert.equal(labeled.innerHTML.includes("semi_moderate"), false);
+
+  const prose = { innerHTML: "" };
+  renderQuote(prose, {
+    lineItems: [],
+    total: 10,
+    currency: "USD",
+    cancellationPolicy: ["Cancel 14 days before check-in for a full refund."],
+    cancellationFee: 100,
+  });
+  assert.match(prose.innerHTML, /Cancel 14 days before check-in for a full refund\./);
+  assert.equal(prose.innerHTML.includes("policy-detail"), false);
+  assert.equal(prose.innerHTML.includes("100"), false);
 });
 
 test("property and checkout stay links accept any casing of the date and guest params", async () => {

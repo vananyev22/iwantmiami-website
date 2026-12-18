@@ -184,6 +184,7 @@ test("a quote returns the itemized total and payment schedule", async () => {
     ],
   );
   assert.equal(body.cancellationPolicy.length, 2);
+  assert.equal(body.cancellationFee, null);
   assert.equal(body.paymentSchedule.payments[0].whenContext, "confirmedAt");
 });
 
@@ -207,6 +208,74 @@ test("guesty cancellation codes are returned as labels", async () => {
   const body = await response.json();
   assert.equal(response.status, 200);
   assert.deepEqual(body.cancellationPolicy, ["Semi-moderate", "Free cancellation 5 days before check-in"]);
+  assert.equal(body.cancellationFee, null);
+});
+
+test("cancellation fee is taken from the selected rate plan", async () => {
+  const response = await handleQuote(
+    quoteRequest({ listing: "verdant", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 2 }),
+    {
+      now: () => NOW,
+      client: {
+        createQuote: async () =>
+          quoteFixture([
+            {
+              ratePlan: {
+                _id: "707f1f77bcf86cd799439099",
+                name: "Strict special",
+                cancellationPolicy: "strict",
+                cancellationFee: 50,
+              },
+              money: {
+                money: {
+                  currency: "USD",
+                  hostPayout: 5100,
+                  invoiceItems: [{ title: "Accommodation fare", amount: 5100, normalType: "AF" }],
+                },
+              },
+            },
+            {
+              ratePlan: {
+                _id: RATE_ID,
+                name: "Standard",
+                cancellationPolicy: "semi_moderate",
+                cancellationFee: "100",
+              },
+              money: { money: { currency: "USD", hostPayout: 4700.8, invoiceItems: invoice } },
+            },
+          ]),
+        payouts: async () => ({ payments: [], holds: [] }),
+      },
+    },
+  );
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.ratePlanId, RATE_ID);
+  assert.equal(body.total, 4700.8);
+  assert.deepEqual(body.cancellationPolicy, ["Semi-moderate"]);
+  assert.equal(body.cancellationFee, 100);
+
+  const flat = await handleQuote(
+    quoteRequest({ listing: "monarch", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 2 }),
+    {
+      now: () => NOW,
+      client: {
+        createQuote: async () =>
+          quoteFixture([
+            {
+              ...plan(RATE_ID, 4100, [{ title: "Accommodation fare", amount: 4100, normalType: "AF" }]),
+              cancellationPolicy: "firm",
+              cancellationFee: 50,
+            },
+          ]),
+        payouts: async () => ({ payments: [], holds: [] }),
+      },
+    },
+  );
+  const flatBody = await flat.json();
+  assert.equal(flat.status, 200);
+  assert.deepEqual(flatBody.cancellationPolicy, ["Firm"]);
+  assert.equal(flatBody.cancellationFee, 50);
 });
 
 test("the cheaper rate plan is selected", async () => {
