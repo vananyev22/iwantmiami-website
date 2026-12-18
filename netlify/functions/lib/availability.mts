@@ -3,13 +3,24 @@ import { parseDateRange, round2 } from "./dates.mts";
 import { InputError } from "./errors.mts";
 import { asRecord, asResults, errorResponse, json, stringField } from "./http.mts";
 import type { GuestyClient } from "./guesty.mts";
+import {
+  bookedMessage,
+  CLOSED_TO_ARRIVAL_MESSAGE,
+  CLOSED_TO_DEPARTURE_MESSAGE,
+  MAXIMUM_STAY_MESSAGE,
+  minimumStayMessage,
+} from "./stay-rules.mts";
 
 type Reason = { code: string; message: string };
+
+const OPEN_NIGHT = new Set(["available", "open", "vacant", "free"]);
+const BOOKED_NIGHT = new Set(["unavailable", "booked", "reserved", "blocked", "occupied", "closed"]);
 
 type CalendarDay = {
   date: string;
   status: string;
   minNights?: number;
+  maxNights?: number;
   allotment?: number;
   cta: boolean;
   ctd: boolean;
@@ -125,21 +136,31 @@ export function explainCalendar(
   const stay = days.filter((day) => day.date >= checkIn && day.date < checkOut);
   const arrival = days.find((day) => day.date === checkIn);
   const departure = days.find((day) => day.date === checkOut);
-  const blocked = stay.find((day) => {
-    if (typeof day.allotment === "number" && day.allotment < 1) return true;
-    if (!day.status) return false;
-    return !["available", "open", "vacant", "free"].includes(day.status);
-  });
-  if (blocked) return { code: "unavailable", message: `${name} is already booked for one or more of those nights.` };
-  if (arrival && typeof arrival.minNights === "number" && arrival.minNights > nights) {
-    return {
-      code: "minimum_stay",
-      message: `${name} requires a minimum stay of ${arrival.minNights} nights for a check-in on that date.`,
-    };
+  if (stay.some((day) => BOOKED_NIGHT.has(day.status))) {
+    return { code: "unavailable", message: bookedMessage(name) };
   }
-  if (arrival?.cta) return { code: "closed_to_arrival", message: `${name} is not open for check-in on that date.` };
-  if (departure?.ctd) return { code: "closed_to_departure", message: `${name} is not open for checkout on that date.` };
+  const required = checkInMinNights(days, checkIn);
+  if (required !== null && required > nights) {
+    return { code: "minimum_stay", message: minimumStayMessage(required) };
+  }
+  if (stay.some((day) => typeof day.allotment === "number" && day.allotment < 1 && !OPEN_NIGHT.has(day.status))) {
+    return { code: "unavailable", message: bookedMessage(name) };
+  }
+  if (arrival && typeof arrival.maxNights === "number" && arrival.maxNights >= 1 && arrival.maxNights < nights) {
+    return { code: "maximum_stay", message: MAXIMUM_STAY_MESSAGE };
+  }
+  if (arrival?.cta) return { code: "closed_to_arrival", message: CLOSED_TO_ARRIVAL_MESSAGE };
+  if (departure?.ctd) return { code: "closed_to_departure", message: CLOSED_TO_DEPARTURE_MESSAGE };
+  if (stay.some((day) => typeof day.allotment === "number" && day.allotment < 1)) {
+    return { code: "unavailable", message: bookedMessage(name) };
+  }
   return { code: "unavailable", message: `${name} is not available for those dates.` };
+}
+
+export function checkInMinNights(days: CalendarDay[], checkIn: string): number | null {
+  const arrival = days.find((day) => day.date === checkIn);
+  if (!arrival || typeof arrival.minNights !== "number" || arrival.minNights < 1) return null;
+  return arrival.minNights;
 }
 
 export function parseCalendar(payload: unknown): CalendarDay[] {
@@ -149,12 +170,14 @@ export function parseCalendar(payload: unknown): CalendarDay[] {
     if (!record) continue;
     const date = (stringField(record.date) || stringField(record.day) || "").slice(0, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
-    const minNights = finite(record.minNights ?? record.minimumStay ?? record.minStay);
+    const minNights = finite(record.minNights ?? record.minNight ?? record.minimumStay ?? record.minStay);
+    const maxNights = finite(record.maxNights ?? record.maxNight ?? record.maximumStay ?? record.maxStay);
     const allotment = finite(record.allotment ?? record.units);
     days.push({
       date,
-      status: String(record.status || record.availability || "").toLowerCase(),
+      status: String(record.status || record.availability || "").trim().toLowerCase(),
       ...(minNights === null ? {} : { minNights }),
+      ...(maxNights === null ? {} : { maxNights }),
       ...(allotment === null ? {} : { allotment }),
       cta: Boolean(record.cta || record.closedToArrival || record.closed_to_arrival),
       ctd: Boolean(record.ctd || record.closedToDeparture || record.closed_to_departure),

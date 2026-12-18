@@ -20,6 +20,48 @@ const submit = form?.querySelector("button[type='submit']");
 
 if (checkIn && checkOut) prepareDateFields(checkIn, checkOut);
 
+function scrollBehavior() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
+// Focus after the page is at the top so the date field does not pull the hero away.
+function focusCheckIn() {
+  if (!checkIn) return;
+  const focus = () => checkIn.focus({ preventScroll: true });
+  if (window.scrollY <= 1) {
+    focus();
+    return;
+  }
+  const started = performance.now();
+  const watch = () => {
+    if (window.scrollY <= 1 || performance.now() - started > 1200) {
+      window.removeEventListener("scroll", watch);
+      focus();
+    }
+  };
+  window.addEventListener("scroll", watch, { passive: true });
+}
+
+document.querySelectorAll("[data-scroll-top]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+    focusCheckIn();
+  });
+});
+
+function forgetBookHash() {
+  if (location.hash !== "#book") return;
+  history.replaceState(null, "", `${location.pathname}${location.search}`);
+  window.scrollTo({ top: 0, behavior: "auto" });
+  window.addEventListener("load", () => window.scrollTo({ top: 0, behavior: "auto" }), { once: true });
+}
+
+forgetBookHash();
+window.addEventListener("hashchange", forgetBookHash);
+
 function say(message) {
   if (!note) return;
   note.textContent = message || "";

@@ -179,6 +179,38 @@ test("property and checkout stay links accept any casing of the date and guest p
   assert.equal(checkout.includes('params.get("checkIn")'), false);
 });
 
+test("check availability returns to the top of the homepage", async () => {
+  const home = await text("site/index.html");
+  const others = [
+    await text("site/verdant/index.html"),
+    await text("site/monarch/index.html"),
+    await text("site/checkout/index.html"),
+    await text("site/404.html"),
+  ];
+  for (const page of [home, ...others]) {
+    assert.equal(page.includes('href="#book"'), false, "page still links to #book");
+    assert.equal(page.includes('href="/#book"'), false, "page still links to /#book");
+  }
+
+  const availability = [...home.matchAll(/<a\b[^>]*data-scroll-top[^>]*>/g)].map((match) => match[0]);
+  assert.equal(availability.length, 3);
+  for (const tag of availability) assert.match(tag, /href="#top"/);
+  assert.equal(home.match(/data-scroll-top>Check Availability/g)?.length, 2);
+  assert.match(home, /data-scroll-top>Book Direct/);
+  assert.match(home, /id="book"/);
+
+  for (const page of others) {
+    assert.match(page, /<a href="\/">Book Direct<\/a>/);
+    assert.equal(page.includes("data-scroll-top"), false);
+  }
+
+  const homeJs = await text("site/js/home.js");
+  assert.match(homeJs, /scrollTo\(\{ top: 0/);
+  assert.match(homeJs, /preventScroll:\s*true/);
+  assert.match(homeJs, /\[data-scroll-top\]/);
+  assert.match(homeJs, /location\.hash !== "#book"/);
+});
+
 test("the payment helper only accepts a pm token", () => {
   assert.equal(extractPaymentMethodId({ _id: "pm_cardabc123", nested: { ignored: "tok_live" } }), "pm_cardabc123");
   assert.equal(extractPaymentMethodId({ id: "tok_card" }), null);

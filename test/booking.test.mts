@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { handleAvailability } from "../netlify/functions/lib/availability.mts";
-import { ConfigError } from "../netlify/functions/lib/errors.mts";
+import { explainCalendar, handleAvailability, parseCalendar } from "../netlify/functions/lib/availability.mts";
+import { ConfigError, GuestyError } from "../netlify/functions/lib/errors.mts";
 import { createGuestyClient } from "../netlify/functions/lib/guesty.mts";
+import { supportFailure } from "../netlify/functions/lib/http.mts";
 import { handleInquiry, resetSubmittedQuotes } from "../netlify/functions/lib/inquiry.mts";
 import { handleQuote } from "../netlify/functions/lib/quote.mts";
 import { handleReviews } from "../netlify/functions/lib/reviews.mts";
+import { stayRestriction, stayRestrictionMessage } from "../netlify/functions/lib/stay-rules.mts";
 import { createTokenCache } from "../netlify/functions/lib/token-cache.mts";
 import { miamiToday } from "../netlify/functions/lib/dates.mts";
 
@@ -68,7 +70,8 @@ test("search prices an available home and explains a minimum stay", async () => 
   assert.equal("listingId" in verdant, false);
   assert.equal(monarch.available, false);
   assert.equal(monarch.code, "minimum_stay");
-  assert.match(monarch.message, /4/);
+  assert.equal(monarch.message, "Minimum stay for these dates is 4 nights.");
+  assert.equal(monarch.message.includes("already booked"), false);
 });
 
 test("too many guests never calls Guesty", async () => {
@@ -783,4 +786,236 @@ test("an older 401 refreshes once and retries the listing call", async () => {
   assert.match(seen, /^https:\/\/booking\.guesty\.com\/api\/listings\?/);
   assert.match(seen, /minOccupancy=2/);
   assert.equal(seen.includes("secret"), false);
+});
+
+const MONARCH_MIN_STAY_ERROR = {
+  error: {
+    code: "LISTING_IS_NOT_AVAILABLE",
+    message: "All rate plans are not applicable, as we found business restriction",
+    data: {
+      moreDetails: {
+        notApplicableRatePlans: [
+          {
+            notApplicable: {
+              minNights: true,
+              maxNights: false,
+              cta: false,
+              ctd: false,
+              advanceNotice: false,
+              bookingWindow: false,
+              closed: false,
+              manual: false,
+              hardBlocked: false,
+              allotment: false,
+            },
+          },
+        ],
+      },
+    },
+  },
+};
+
+function restrictionError(notApplicable: Record<string, boolean>) {
+  return {
+    error: {
+      code: "LISTING_IS_NOT_AVAILABLE",
+      message: "All rate plans are not applicable, as we found business restriction",
+      data: { moreDetails: { notApplicableRatePlans: [{ notApplicable }] } },
+    },
+  };
+}
+
+test("quote and search map Guesty stay restrictions to guest-facing reasons", async () => {
+  const flags = stayRestriction(MONARCH_MIN_STAY_ERROR);
+  assert.equal(flags?.minNights, true);
+  assert.equal(flags?.hardBlocked, false);
+  assert.deepEqual(stayRestrictionMessage(flags!), {
+    code: "minimum_stay",
+    message: "These dates don't meet the minimum stay requirement for this period.",
+  });
+  assert.equal(stayRestrictionMessage(flags!, { minNights: 4 })?.message, "Minimum stay for these dates is 4 nights.");
+  assert.equal(stayRestrictionMessage(flags!, { minNights: 1 })?.message, "Minimum stay for these dates is 1 night.");
+
+  const mapped = [
+    ["maxNights", "maximum_stay", "Those dates exceed the maximum stay length."],
+    ["cta", "closed_to_arrival", "Check-in is not available on that date. Try an adjacent check-in date."],
+    ["ctd", "closed_to_departure", "Check-out is not available on that date. Try an adjacent check-out date."],
+    ["advanceNotice", "advance_notice", "Those dates require more advance notice to book online."],
+    ["bookingWindow", "booking_window", "Those dates are outside the current booking window."],
+    ["hardBlocked", "unavailable", "This home is already booked for one or more of those nights."],
+    ["manual", "unavailable", "This home is already booked for one or more of those nights."],
+    ["allotment", "unavailable", "This home is already booked for one or more of those nights."],
+    ["closed", "unavailable", "This home is already booked for one or more of those nights."],
+  ] as const;
+  for (const [flag, code, message] of mapped) {
+    const described = stayRestrictionMessage(stayRestriction(restrictionError({ [flag]: true }))!);
+    assert.equal(described?.code, code, flag);
+    assert.equal(described?.message, message, flag);
+    const failure = supportFailure(400, restrictionError({ [flag]: true }));
+    assert.ok(failure instanceof GuestyError);
+    assert.equal(failure.code, code, flag);
+    assert.equal(failure.message, message, flag);
+    assert.equal(failure.message.includes("We could not complete that booking request"), false);
+  }
+
+  const advanced = stayRestriction(restrictionError({ advancedNotice: true }));
+  assert.equal(stayRestrictionMessage(advanced!)?.message, "Those dates require more advance notice to book online.");
+
+  const generic = supportFailure(400, { error: { message: "All rate plans are not applicable, as we found business restriction" } });
+  assert.equal(generic.code, "upstream");
+  assert.match(generic.message, /We could not complete that booking request/);
+
+  let calendarArgs: string[] = [];
+  const quoted = await handleQuote(
+    quoteRequest({ listing: "monarch", checkIn: "2026-12-29", checkOut: "2027-01-01", guests: 2 }),
+    {
+      now: () => new Date("2026-12-01T15:00:00Z"),
+      client: {
+        createQuote: async () => {
+          throw supportFailure(400, MONARCH_MIN_STAY_ERROR);
+        },
+        payouts: async () => {
+          throw new Error("payouts should not run");
+        },
+        calendar: async (listingId, from, to) => {
+          calendarArgs = [listingId, from, to];
+          return {
+            days: [
+              { date: "2026-12-27", status: "available", minNights: 4 },
+              { date: "2026-12-29", status: "available", minNights: 4, allotment: 0 },
+              { date: "2026-12-30", status: "available", minNights: 4 },
+              { date: "2026-12-31", status: "available", minNights: 4 },
+              { date: "2027-01-01", status: "available", minNights: 2 },
+            ],
+          };
+        },
+      },
+    },
+  );
+  const quoteBody = await quoted.json();
+  assert.equal(quoted.status, 400);
+  assert.equal(quoteBody.code, "minimum_stay");
+  assert.equal(quoteBody.message, "Minimum stay for these dates is 4 nights.");
+  assert.deepEqual(calendarArgs, ["6aa042bac6d5600013646839", "2026-12-29", "2027-01-01"]);
+
+  const fallback = await handleQuote(
+    quoteRequest({ listing: "monarch", checkIn: "2026-12-29", checkOut: "2027-01-01", guests: 2 }),
+    {
+      now: () => new Date("2026-12-01T15:00:00Z"),
+      client: {
+        createQuote: async () => {
+          throw supportFailure(400, MONARCH_MIN_STAY_ERROR);
+        },
+        payouts: async () => ({ payments: [], holds: [] }),
+        calendar: async () => {
+          throw new Error("calendar down");
+        },
+      },
+    },
+  );
+  const fallbackBody = await fallback.json();
+  assert.equal(fallback.status, 400);
+  assert.equal(fallbackBody.message, "These dates don't meet the minimum stay requirement for this period.");
+
+  const blockedQuote = await handleQuote(
+    quoteRequest({ listing: "monarch", checkIn: "2026-12-29", checkOut: "2027-01-01", guests: 2 }),
+    {
+      now: () => new Date("2026-12-01T15:00:00Z"),
+      client: {
+        createQuote: async () => {
+          throw supportFailure(400, restrictionError({ hardBlocked: true, minNights: true }));
+        },
+        payouts: async () => {
+          throw new Error("payouts should not run");
+        },
+        calendar: async () => {
+          throw new Error("calendar should not run when the nights are blocked");
+        },
+      },
+    },
+  );
+  const blockedBody = await blockedQuote.json();
+  assert.equal(blockedBody.code, "unavailable");
+  assert.equal(blockedBody.message, "The Monarch is already booked for one or more of those nights.");
+
+  const searched = await handleAvailability(
+    availabilityRequest("checkIn=2026-12-29&checkOut=2027-01-01&guests=2"),
+    {
+      now: () => new Date("2026-12-01T15:00:00Z"),
+      client: {
+        searchListings: async () => ({ results: [] }),
+        calendar: async () => ({
+          days: [
+            { date: "2026-12-29", status: "available", minNights: 4, allotment: 0 },
+            { date: "2026-12-30", status: "available", minNights: 4 },
+            { date: "2026-12-31", status: "available", minNights: 4 },
+            { date: "2027-01-01", status: "available", minNights: 1 },
+          ],
+        }),
+      },
+    },
+  );
+  const searchBody = await searched.json();
+  const monarch = searchBody.listings.find((listing: { slug: string }) => listing.slug === "monarch");
+  assert.equal(monarch.available, false);
+  assert.equal(monarch.code, "minimum_stay");
+  assert.equal(monarch.message, "Minimum stay for these dates is 4 nights.");
+
+  const booked = explainCalendar(
+    parseCalendar({
+      days: [
+        { date: "2026-12-29", status: "booked", minNights: 4 },
+        { date: "2026-12-30", status: "available", minNights: 4 },
+        { date: "2026-12-31", status: "unavailable" },
+      ],
+    }),
+    "2026-12-29",
+    "2027-01-01",
+    3,
+    "The Monarch",
+  );
+  assert.equal(booked.message, "The Monarch is already booked for one or more of those nights.");
+
+  const arrival = explainCalendar(
+    parseCalendar({ days: [{ date: "2026-12-29", status: "available", cta: true, minNights: 1 }, { date: "2027-01-01", status: "available", ctd: true }] }),
+    "2026-12-29",
+    "2027-01-01",
+    3,
+    "The Monarch",
+  );
+  assert.equal(arrival.code, "closed_to_arrival");
+  assert.equal(arrival.message, "Check-in is not available on that date. Try an adjacent check-in date.");
+
+  const departure = explainCalendar(
+    parseCalendar({
+      days: [
+        { date: "2026-12-29", status: "available", minNights: 1 },
+        { date: "2027-01-01", status: "available", ctd: true },
+      ],
+    }),
+    "2026-12-29",
+    "2027-01-01",
+    3,
+    "The Monarch",
+  );
+  assert.equal(departure.code, "closed_to_departure");
+  assert.equal(departure.message, "Check-out is not available on that date. Try an adjacent check-out date.");
+
+  const tooLong = explainCalendar(
+    parseCalendar({ days: [{ date: "2026-12-29", status: "available", minNights: 1, maxNights: 2 }] }),
+    "2026-12-29",
+    "2027-01-01",
+    3,
+    "The Monarch",
+  );
+  assert.equal(tooLong.message, "Those dates exceed the maximum stay length.");
+
+  const soldOut = explainCalendar(
+    parseCalendar({ days: [{ date: "2026-12-29", status: "available", minNights: 1, allotment: 0 }] }),
+    "2026-12-29",
+    "2027-01-01",
+    3,
+    "The Monarch",
+  );
+  assert.equal(soldOut.message, "The Monarch is already booked for one or more of those nights.");
 });
