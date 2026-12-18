@@ -1,13 +1,19 @@
-import { requireListing } from "./catalog.mts";
+import { checkInMinNights, parseCalendar } from "./availability.mts";
+import { requireListing, type Listing } from "./catalog.mts";
 import { parseDateRange } from "./dates.mts";
-import { InputError } from "./errors.mts";
+import { GuestyError, InputError } from "./errors.mts";
 import type { GuestyClient } from "./guesty.mts";
 import { errorResponse, json, readJson } from "./http.mts";
 import { normalizeQuote, normalizeSchedule } from "./pricing.mts";
+import { bookedMessage, minimumStayMessage } from "./stay-rules.mts";
+
+type QuoteClient = Pick<GuestyClient, "createQuote" | "payouts"> & {
+  calendar?: GuestyClient["calendar"];
+};
 
 export async function handleQuote(
   req: Request,
-  deps: { client: Pick<GuestyClient, "createQuote" | "payouts">; now?: () => Date },
+  deps: { client: QuoteClient; now?: () => Date },
 ): Promise<Response> {
   try {
     if (req.method !== "POST") return json({ ok: false, code: "method", message: "Use POST." }, 405);
@@ -22,13 +28,18 @@ export async function handleQuote(
     }
     const guests = requiredGuests(body.guests, listing.accommodates, listing.name);
     const coupon = parseCoupon(body.coupon);
-    const upstream = await deps.client.createQuote({
-      checkInDateLocalized: stay.checkIn,
-      checkOutDateLocalized: stay.checkOut,
-      listingId: listing.listingId,
-      guestsCount: guests,
-      ...(coupon ? { coupons: coupon } : {}),
-    });
+    let upstream: unknown;
+    try {
+      upstream = await deps.client.createQuote({
+        checkInDateLocalized: stay.checkIn,
+        checkOutDateLocalized: stay.checkOut,
+        listingId: listing.listingId,
+        guestsCount: guests,
+        ...(coupon ? { coupons: coupon } : {}),
+      });
+    } catch (error) {
+      throw await refineStayError(error, listing, stay, deps.client);
+    }
     const quote = normalizeQuote(upstream, {
       listingId: listing.listingId,
       listingSlug: listing.slug,
@@ -58,6 +69,30 @@ export async function handleQuote(
   } catch (error) {
     return errorResponse(error);
   }
+}
+
+async function refineStayError(
+  error: unknown,
+  listing: Listing,
+  stay: { checkIn: string; checkOut: string; nights: number },
+  client: QuoteClient,
+): Promise<never> {
+  if (!(error instanceof GuestyError)) throw error;
+  if (error.code === "unavailable" && error.message.includes("already booked")) {
+    throw new GuestyError(bookedMessage(listing.name), error.status, "unavailable");
+  }
+  if (error.code !== "minimum_stay" || !client.calendar) throw error;
+  try {
+    const days = parseCalendar(await client.calendar(listing.listingId, stay.checkIn, stay.checkOut));
+    const required = checkInMinNights(days, stay.checkIn);
+    if (required !== null && required > stay.nights) {
+      throw new GuestyError(minimumStayMessage(required), error.status, "minimum_stay");
+    }
+  } catch (calendarError) {
+    if (calendarError instanceof GuestyError && calendarError.code === "minimum_stay") throw calendarError;
+    console.error(`calendar lookup failed for ${listing.slug}`);
+  }
+  throw error;
 }
 
 function requiredGuests(value: unknown, max: number, name: string): number {

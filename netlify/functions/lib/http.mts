@@ -1,4 +1,5 @@
 import { ConfigError, GuestyError, InputError, isHttpError } from "./errors.mts";
+import { stayRestriction, stayRestrictionMessage } from "./stay-rules.mts";
 
 export function json(data: unknown, status = 200): Response {
   return Response.json(data, {
@@ -91,6 +92,14 @@ export function supportFailure(status: number, body: unknown): GuestyError | Con
   }
   if (raw && /coupon/i.test(raw) && safeToShow(raw)) {
     return new GuestyError("That coupon code could not be applied.", 400, "coupon");
+  }
+  const restriction = stayRestriction(body);
+  if (restriction) {
+    const described = stayRestrictionMessage(restriction);
+    if (described) {
+      const clientError = status >= 400 && status < 500;
+      return new GuestyError(described.message, clientError ? 400 : 502, described.code);
+    }
   }
   if (raw && /min(?:imum)? nights/i.test(raw) && safeToShow(raw)) {
     return new GuestyError(raw.slice(0, 180), 400, "minimum_stay");
