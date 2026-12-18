@@ -1,5 +1,5 @@
 import { prettyDate } from "./dates.js";
-import { cancellationLabel, esc, money } from "./format.js";
+import { cancellationExplanation, cancellationLabel, esc, money } from "./format.js";
 
 export function renderQuote(container, quote) {
   if (!container) return;
@@ -13,7 +13,6 @@ export function renderQuote(container, quote) {
   const nightly = typeof quote.nightlyAverage === "number"
     ? `<p class="fineprint">${quote.nights} nights · about ${money(quote.nightlyAverage, quote.currency)} a night before fees and taxes</p>`
     : "";
-  const policy = (quote.cancellationPolicy || []).map((line) => `<li>${esc(cancellationLabel(line))}</li>`).join("");
   const coupon = quote.couponRequested && !quote.couponApplied
     ? `<p class="form-error">That coupon was not applied. You can continue without it or try another code.</p>`
     : "";
@@ -25,10 +24,31 @@ export function renderQuote(container, quote) {
     </ul>
     ${nightly}
     ${plans}
-    ${policy ? `<h3 class="policy-title">Cancellation policy</h3><ul class="policy-list">${policy}</ul>` : `<p class="fineprint">The cancellation terms for these dates are confirmed on the quote when Guesty includes them.</p>`}
+    ${policyHtml(quote)}
     ${scheduleHtml(quote)}
     ${coupon}
   `;
+}
+
+function policyHtml(quote) {
+  const lines = Array.isArray(quote.cancellationPolicy)
+    ? quote.cancellationPolicy
+    : typeof quote.cancellationPolicy === "string" && quote.cancellationPolicy.trim()
+      ? [quote.cancellationPolicy]
+      : [];
+  const items = lines.map((line) => policyItem(line, quote.cancellationFee)).filter(Boolean).join("");
+  if (!items) {
+    return `<p class="fineprint">The cancellation terms for these dates are confirmed on the quote when Guesty includes them.</p>`;
+  }
+  return `<h3 class="policy-title">Cancellation policy</h3><ul class="policy-list">${items}</ul>`;
+}
+
+function policyItem(line, fee) {
+  const label = cancellationLabel(line);
+  if (!label) return "";
+  const detail = cancellationExplanation(line, fee);
+  if (!detail) return `<li class="policy-line">${esc(label)}</li>`;
+  return `<li class="policy-line"><span class="policy-label">${esc(label)}</span><span class="policy-detail">${esc(detail)}</span></li>`;
 }
 
 function scheduleHtml(quote) {

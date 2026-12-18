@@ -1,4 +1,4 @@
-import { cancellationLabel } from "../../../site/js/format.js";
+import { cancellationLabel, normalizeCancellationFee } from "../../../site/js/format.js";
 import { GuestyError } from "./errors.mts";
 import { asRecord, stringField } from "./http.mts";
 import { round2 } from "./dates.mts";
@@ -26,6 +26,7 @@ export type NormalizedQuote = {
   ratePlanName: string | null;
   ratePlanCount: number;
   cancellationPolicy: string[];
+  cancellationFee: number | null;
   lineItems: LineItem[];
   nightlyAverage: number | null;
   total: number;
@@ -96,6 +97,7 @@ export function normalizeQuote(
     ratePlanName: stringField(selected.plan.name) || stringField(details?.name),
     ratePlanCount: plans.length,
     cancellationPolicy: policyLines(selected.plan.cancellationPolicy ?? details?.cancellationPolicy),
+    cancellationFee: readCancellationFee(selected.plan, details),
     lineItems,
     nightlyAverage,
     total: round2(selected.total),
@@ -337,6 +339,19 @@ function sumItems(value: unknown): number {
     const amount = Number(asRecord(row)?.amount);
     return sum + (Number.isFinite(amount) ? amount : 0);
   }, 0);
+}
+
+function readCancellationFee(plan: Record<string, unknown>, details: Record<string, unknown> | null): number | null {
+  const candidates: unknown[] = [plan.cancellationFee, details?.cancellationFee];
+  for (const policy of [plan.cancellationPolicy, details?.cancellationPolicy]) {
+    const record = asRecord(policy);
+    if (record) candidates.push(record.cancellationFee);
+  }
+  for (const candidate of candidates) {
+    const fee = normalizeCancellationFee(candidate);
+    if (fee !== null) return fee;
+  }
+  return null;
 }
 
 function policyLines(value: unknown): string[] {
