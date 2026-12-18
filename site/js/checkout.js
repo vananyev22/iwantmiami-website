@@ -1,5 +1,5 @@
 import { initNav } from "./nav.js";
-import { prepareDateFields, prettyDate, stayError } from "./dates.js";
+import { prepareDateFields, prettyDate, readStayParams, stayError } from "./dates.js";
 import { extractPaymentMethodId } from "./payment.js";
 import { postJson, renderQuote } from "./quote-view.js";
 
@@ -18,8 +18,8 @@ const error = document.getElementById("form-error");
 const title = document.getElementById("checkout-title");
 const back = document.getElementById("back-home");
 const submit = document.getElementById("submit-request");
-const params = new URLSearchParams(location.search);
-const slug = params.get("listing") || "";
+const stay = readStayParams(location.search);
+const slug = stay.listing;
 const known = window.IWM?.listings?.[slug];
 const state = { quote: null, request: 0, submitting: false, providerId: window.IWM?.paymentProviderId, bookingEnabled: true };
 
@@ -35,10 +35,10 @@ if (!known) {
   document.title = `Request to Book ${known.name} | iWantMiami`;
   back.href = known.path;
   back.textContent = `Back to ${known.name}`;
-  if (params.get("checkIn")) checkIn.value = params.get("checkIn");
-  if (params.get("checkOut")) checkOut.value = params.get("checkOut");
-  if (params.get("guests")) guests.value = params.get("guests");
-  if (params.get("coupon")) coupon.value = params.get("coupon");
+  if (stay.checkIn) checkIn.value = stay.checkIn;
+  if (stay.checkOut) checkOut.value = stay.checkOut;
+  if (stay.guests) guests.value = stay.guests;
+  if (stay.coupon) coupon.value = stay.coupon;
   prepareDateFields(checkIn, checkOut);
   loadConfig().then(() => refreshQuote());
 }

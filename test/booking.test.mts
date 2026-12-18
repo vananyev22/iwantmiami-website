@@ -184,6 +184,28 @@ test("a quote returns the itemized total and payment schedule", async () => {
   assert.equal(body.paymentSchedule.payments[0].whenContext, "confirmedAt");
 });
 
+test("guesty cancellation codes are returned as labels", async () => {
+  const response = await handleQuote(
+    quoteRequest({ listing: "verdant", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 2 }),
+    {
+      now: () => NOW,
+      client: {
+        createQuote: async () =>
+          quoteFixture([
+            {
+              ...plan(RATE_ID, 4700.8, invoice),
+              cancellationPolicy: ["semi_moderate", "Free cancellation 5 days before check-in"],
+            },
+          ]),
+        payouts: async () => ({ payments: [], holds: [] }),
+      },
+    },
+  );
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.deepEqual(body.cancellationPolicy, ["Semi-moderate", "Free cancellation 5 days before check-in"]);
+});
+
 test("the cheaper rate plan is selected", async () => {
   const response = await handleQuote(
     quoteRequest({ listing: "monarch", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 2 }),

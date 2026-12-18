@@ -1,3 +1,4 @@
+import { cancellationLabel } from "../../../site/js/format.js";
 import { GuestyError } from "./errors.mts";
 import { asRecord, stringField } from "./http.mts";
 import { round2 } from "./dates.mts";
@@ -339,16 +340,17 @@ function sumItems(value: unknown): number {
 }
 
 function policyLines(value: unknown): string[] {
-  if (typeof value === "string" && value.trim()) return [value.trim()];
-  if (!Array.isArray(value)) return [];
   const lines: string[] = [];
-  for (const entry of value) {
-    if (typeof entry === "string" && entry.trim()) lines.push(entry.trim());
-    const record = asRecord(entry);
-    const text = stringField(record?.text) || stringField(record?.description) || stringField(record?.name);
-    if (text) lines.push(text);
+  if (typeof value === "string" && value.trim()) lines.push(value.trim());
+  else if (Array.isArray(value)) {
+    for (const entry of value) {
+      if (typeof entry === "string" && entry.trim()) lines.push(entry.trim());
+      const record = asRecord(entry);
+      const text = stringField(record?.text) || stringField(record?.description) || stringField(record?.name);
+      if (text) lines.push(text);
+    }
   }
-  return lines;
+  return lines.map((line) => cancellationLabel(line)).filter((line) => line.length > 0);
 }
 
 function averageDayPrices(value: unknown, checkIn: string, checkOut: string): number | null {

@@ -6,6 +6,9 @@ import { reviewKey } from "../netlify/functions/lib/catalog.mts";
 import { groupAmenities } from "../scripts/amenities.mjs";
 import { reviewKey as browserKey } from "../site/js/reviews.js";
 import { extractPaymentMethodId } from "../site/js/payment.js";
+import { cancellationLabel } from "../site/js/format.js";
+import { readStayParams } from "../site/js/dates.js";
+import { renderQuote } from "../site/js/quote-view.js";
 
 const root = path.resolve(import.meta.dirname, "..");
 
@@ -120,6 +123,60 @@ test("review keys match between the page and the API", () => {
     text: "Amazing property, well stocked, and great location. Responsive and accommodative host.",
   };
   assert.equal(browserKey(review), reviewKey(review));
+});
+
+test("cancellation policy codes render as labels on the quote", () => {
+  assert.equal(cancellationLabel("semi_moderate"), "Semi-moderate");
+  assert.equal(cancellationLabel("flexible"), "Flexible");
+  assert.equal(cancellationLabel("moderate"), "Moderate");
+  assert.equal(cancellationLabel("strict"), "Strict");
+  assert.equal(cancellationLabel("super_strict_30"), "Super strict (30 days)");
+  assert.equal(cancellationLabel("super_strict_60"), "Super strict (60 days)");
+  assert.equal(cancellationLabel("SUPER-STRICT-60"), "Super strict (60 days)");
+  assert.equal(cancellationLabel("long_term-stay"), "Long term stay");
+  assert.equal(cancellationLabel("Semi-moderate"), "Semi-moderate");
+  assert.equal(
+    cancellationLabel("Free cancellation 5 days before check-in"),
+    "Free cancellation 5 days before check-in",
+  );
+
+  const container = { innerHTML: "" };
+  renderQuote(container, {
+    lineItems: [{ label: "Accommodation", amount: 100, type: "accommodation" }],
+    total: 100,
+    currency: "USD",
+    nights: 2,
+    cancellationPolicy: ["semi_moderate"],
+  });
+  assert.match(container.innerHTML, /Cancellation policy/);
+  assert.match(container.innerHTML, /Semi-moderate/);
+  assert.equal(container.innerHTML.includes("semi_moderate"), false);
+});
+
+test("property and checkout stay links accept any casing of the date and guest params", async () => {
+  const lower = readStayParams("?checkin=2026-12-27&checkout=2027-01-01&guests=5&listing=verdant");
+  assert.equal(lower.checkIn, "2026-12-27");
+  assert.equal(lower.checkOut, "2027-01-01");
+  assert.equal(lower.guests, "5");
+  assert.equal(lower.listing, "verdant");
+
+  const camel = readStayParams("checkIn=2026-04-10&checkOut=2026-04-13&guests=4");
+  assert.equal(camel.checkIn, "2026-04-10");
+  assert.equal(camel.checkOut, "2026-04-13");
+  assert.equal(camel.guests, "4");
+
+  const upper = readStayParams(new URLSearchParams("CHECKIN=2026-05-01&CHECKOUT=2026-05-04&GUESTS=2"));
+  assert.deepEqual(
+    { checkIn: upper.checkIn, checkOut: upper.checkOut, guests: upper.guests },
+    { checkIn: "2026-05-01", checkOut: "2026-05-04", guests: "2" },
+  );
+
+  const property = await text("site/js/property.js");
+  const checkout = await text("site/js/checkout.js");
+  assert.match(property, /readStayParams\(location\.search\)/);
+  assert.match(checkout, /readStayParams\(location\.search\)/);
+  assert.equal(property.includes('params.get("checkIn")'), false);
+  assert.equal(checkout.includes('params.get("checkIn")'), false);
 });
 
 test("the payment helper only accepts a pm token", () => {
