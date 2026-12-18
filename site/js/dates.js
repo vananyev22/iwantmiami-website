@@ -38,6 +38,26 @@ export function prepareDateFields(checkIn, checkOut) {
   });
 }
 
+/** Read stay fields from a query string. `checkIn` and `checkin` are the same key. */
+export function readStayParams(search) {
+  const raw = typeof search === "string" ? search : search?.search || "";
+  const params = search instanceof URLSearchParams ? search : new URLSearchParams(raw);
+  const value = (name) => {
+    const wanted = name.toLowerCase();
+    for (const [key, item] of params.entries()) {
+      if (key.toLowerCase() === wanted && item.trim()) return item.trim();
+    }
+    return "";
+  };
+  return {
+    listing: value("listing"),
+    checkIn: value("checkin"),
+    checkOut: value("checkout"),
+    guests: value("guests"),
+    coupon: value("coupon"),
+  };
+}
+
 export function stayError(checkIn, checkOut, minNights, maxNights) {
   if (!checkIn || !checkOut) return "Choose your check-in and check-out dates.";
   if (checkOut <= checkIn) return "Check-out needs to be after check-in.";

@@ -1,6 +1,6 @@
 import { initGallery } from "./gallery.js";
 import { initNav } from "./nav.js";
-import { prepareDateFields, stayError } from "./dates.js";
+import { prepareDateFields, readStayParams, stayError } from "./dates.js";
 import { postJson, renderQuote } from "./quote-view.js";
 import { hydrateReviews } from "./reviews.js";
 
@@ -21,11 +21,11 @@ const limits = () => window.IWM || { minNights: 2, maxNights: 90 };
 
 if (checkIn && checkOut) prepareDateFields(checkIn, checkOut);
 
-const params = new URLSearchParams(location.search);
-if (params.get("checkIn")) checkIn.value = params.get("checkIn");
-if (params.get("checkOut")) checkOut.value = params.get("checkOut");
-if (params.get("guests")) guests.value = params.get("guests");
-if (params.get("coupon") && coupon) coupon.value = params.get("coupon");
+const stay = readStayParams(location.search);
+if (stay.checkIn) checkIn.value = stay.checkIn;
+if (stay.checkOut) checkOut.value = stay.checkOut;
+if (stay.guests) guests.value = stay.guests;
+if (stay.coupon && coupon) coupon.value = stay.coupon;
 
 let timer = 0;
 const schedule = () => {

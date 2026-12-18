@@ -1,3 +1,4 @@
+import { cancellationLabel } from "../../../site/js/format.js";
 import { GuestyError } from "./errors.mts";
 import { asRecord, stringField } from "./http.mts";
 import { round2 } from "./dates.mts";
@@ -34,6 +35,12 @@ export type NormalizedQuote = {
 
 const ORDER: LineType[] = ["accommodation", "cleaning", "damage_waiver", "fee", "discount", "other", "tax"];
 
+/**
+ * Listings without a Revenue Management rate plan are quoted on Guesty's
+ * standard plan. Inquiry must send this id; any other stand-in is rejected.
+ */
+const DEFAULT_RATE_PLAN_ID = "default-rateplan-id";
+
 export function normalizeQuote(
   payload: unknown,
   context: {
@@ -51,24 +58,28 @@ export function normalizeQuote(
   const quoteId = stringField(quote?._id) || stringField(quote?.id);
   if (!quoteId) throw new GuestyError("The booking service did not return a quote.", 502, "upstream");
 
-  const plans = ratePlans(quote);
+  const plans = ratePlans(quote).filter(isBookablePlan);
   if (!plans.length) throw new GuestyError("No rate is available for those dates.", 409, "unavailable");
 
   const ranked = plans
-    .map((plan) => ({ plan, total: planTotal(plan) }))
+    .map((plan) => {
+      const money = pricingMoney(plan, quote);
+      return { plan, money, total: planTotal(money) };
+    })
     .sort((a, b) => a.total - b.total);
   const selected = ranked[0];
-  const ratePlanId = stringField(selected.plan._id) || stringField(selected.plan.id);
+  const ratePlanId = resolveRatePlanId(selected.plan, selected.money, plans.length === 1);
   if (!ratePlanId) throw new GuestyError("The quote did not include a rate plan.", 502, "upstream");
 
-  const money = asRecord(selected.plan.money) ?? {};
+  const money = selected.money;
   const currency = stringField(money.currency) || "USD";
   const lineItems = lineItemsFrom(money, quote, context.coupon);
   const accommodation = lineItems.find((item) => item.type === "accommodation");
   const nightlyFromFare = accommodation && context.nights > 0 ? round2(accommodation.amount / context.nights) : null;
-  const nightlyAverage = nightlyFromFare ?? averageDayPrices(selected.plan.days, context.checkIn, context.checkOut);
+  const nightlyAverage = nightlyFromFare ?? averageDayPrices(planDays(selected.plan), context.checkIn, context.checkOut);
   const discount = lineItems.some((item) => item.type === "discount");
   const coupons = Array.isArray(quote?.coupons) ? quote.coupons : [];
+  const details = asRecord(selected.plan.ratePlan);
 
   return {
     quoteId,
@@ -82,9 +93,9 @@ export function normalizeQuote(
     guests: context.guests,
     currency,
     ratePlanId,
-    ratePlanName: stringField(selected.plan.name),
+    ratePlanName: stringField(selected.plan.name) || stringField(details?.name),
     ratePlanCount: plans.length,
-    cancellationPolicy: policyLines(selected.plan.cancellationPolicy),
+    cancellationPolicy: policyLines(selected.plan.cancellationPolicy ?? details?.cancellationPolicy),
     lineItems,
     nightlyAverage,
     total: round2(selected.total),
@@ -129,15 +140,114 @@ function scheduleEntries(value: unknown): ScheduleEntry[] {
 
 function ratePlans(quote: Record<string, unknown> | null): Record<string, unknown>[] {
   const rates = asRecord(quote?.rates);
-  const plans = rates?.ratePlans;
-  if (!Array.isArray(plans)) return [];
-  return plans.map((plan) => asRecord(plan)).filter((plan): plan is Record<string, unknown> => Boolean(plan));
+  const listed = rates?.ratePlans ?? quote?.ratePlans;
+  if (Array.isArray(listed)) {
+    const plans = listed.map((plan) => asRecord(plan)).filter((plan): plan is Record<string, unknown> => Boolean(plan));
+    if (plans.length) return plans;
+  }
+  const money = firstPriced(quote?.money, rates?.money, Array.isArray(listed) ? null : rates);
+  if (!money) return [];
+  return [{ ratePlan: { type: "standard", name: "Standard" }, money }];
 }
 
-function planTotal(plan: Record<string, unknown>): number {
-  const money = asRecord(plan.money) ?? {};
+function isBookablePlan(plan: Record<string, unknown>): boolean {
+  if (plan.active === false) return false;
+  const details = asRecord(plan.ratePlan);
+  if (details?.active === false) return false;
+  const block = asRecord(plan.notApplicable);
+  if (!block) return true;
+  return !Object.values(block).some((value) => value === true);
+}
+
+/**
+ * Booking Engine documents a flat plan (`_id` and `money` on the plan).
+ * Live quotes use the reservations shape: `ratePlan._id` (or `ratePlan.id`)
+ * and guest totals nested at `money.money`. A listing with no revenue-management
+ * plan omits a custom id and is booked as `default-rateplan-id`.
+ */
+function resolveRatePlanId(plan: Record<string, unknown>, money: Record<string, unknown>, onlyPlan: boolean): string | null {
+  const details = asRecord(plan.ratePlan);
+  const wrapper = asRecord(plan.money);
+  const id =
+    stringField(plan._id) ||
+    stringField(plan.id) ||
+    stringField(plan.ratePlanId) ||
+    stringField(details?._id) ||
+    stringField(details?.id) ||
+    stringField(details?.ratePlanId) ||
+    stringField(wrapper?.rateId) ||
+    stringField(money.rateId);
+  if (id) return id;
+  if (isDefaultPlan(plan, details) || onlyPlan) return DEFAULT_RATE_PLAN_ID;
+  return null;
+}
+
+function isDefaultPlan(plan: Record<string, unknown>, details: Record<string, unknown> | null): boolean {
+  const label = [plan.type, plan.name, details?.type, details?.name]
+    .map((value) => stringField(value)?.toLowerCase())
+    .filter((value): value is string => Boolean(value))
+    .join(" ");
+  return /\b(standard|default)\b/.test(label);
+}
+
+function pricingMoney(plan: Record<string, unknown>, quote: Record<string, unknown> | null): Record<string, unknown> {
+  const own = moneyLayers(plan.money, asRecord(plan.ratePlan)?.money);
+  const priced = own.find(hasPricing);
+  if (priced) return withInvoiceItems(priced, own);
+  const rates = asRecord(quote?.rates);
+  const shared = moneyLayers(quote?.money, rates?.money, Array.isArray(rates?.ratePlans) ? null : rates);
+  return withInvoiceItems(shared.find(hasPricing) ?? own[0] ?? shared[0] ?? {}, [...own, ...shared]);
+}
+
+function moneyLayers(...values: unknown[]): Record<string, unknown>[] {
+  const layers: Record<string, unknown>[] = [];
+  for (const value of values) {
+    const record = asRecord(value);
+    if (!record) continue;
+    const nested = asRecord(record.money);
+    if (nested) layers.push(nested);
+    layers.push(record);
+  }
+  return layers;
+}
+
+function firstPriced(...values: unknown[]): Record<string, unknown> | null {
+  return moneyLayers(...values).find(hasPricing) ?? null;
+}
+
+function hasPricing(money: Record<string, unknown>): boolean {
+  if (typeof money.hostPayout === "number" || typeof money.subTotalPrice === "number") return true;
+  if (typeof money.fareAccommodation === "number") return true;
+  return Array.isArray(money.invoiceItems) && money.invoiceItems.length > 0;
+}
+
+function withInvoiceItems(chosen: Record<string, unknown>, layers: Record<string, unknown>[]): Record<string, unknown> {
+  const hasLines = Array.isArray(chosen.invoiceItems) && chosen.invoiceItems.length > 0;
+  const donor = hasLines ? null : layers.find((layer) => Array.isArray(layer.invoiceItems) && layer.invoiceItems.length > 0);
+  const currency = stringField(chosen.currency) || layers.map((layer) => stringField(layer.currency)).find((value) => Boolean(value)) || null;
+  if (!donor && currency === stringField(chosen.currency)) return chosen;
+  return {
+    ...chosen,
+    ...(donor ? { invoiceItems: donor.invoiceItems } : {}),
+    ...(currency ? { currency } : {}),
+  };
+}
+
+function planDays(plan: Record<string, unknown>): unknown {
+  if (Array.isArray(plan.days)) return plan.days;
+  return asRecord(plan.ratePlan)?.days;
+}
+
+function planTotal(money: Record<string, unknown>): number {
   if (typeof money.hostPayout === "number") return money.hostPayout;
-  return sumItems(money.invoiceItems);
+  if (typeof money.subTotalPrice === "number") return money.subTotalPrice;
+  const invoiced = sumItems(money.invoiceItems);
+  if (invoiced) return invoiced;
+  const parts = [money.fareAccommodation, money.fareCleaning, money.totalFees, money.totalTaxes]
+    .map((value) => Number(value))
+    .filter((amount) => Number.isFinite(amount));
+  if (!parts.length) return 0;
+  return parts.reduce((sum, amount) => sum + amount, 0);
 }
 
 function lineItemsFrom(money: Record<string, unknown>, quote: Record<string, unknown> | null, coupon: string | null): LineItem[] {
@@ -230,16 +340,17 @@ function sumItems(value: unknown): number {
 }
 
 function policyLines(value: unknown): string[] {
-  if (typeof value === "string" && value.trim()) return [value.trim()];
-  if (!Array.isArray(value)) return [];
   const lines: string[] = [];
-  for (const entry of value) {
-    if (typeof entry === "string" && entry.trim()) lines.push(entry.trim());
-    const record = asRecord(entry);
-    const text = stringField(record?.text) || stringField(record?.description) || stringField(record?.name);
-    if (text) lines.push(text);
+  if (typeof value === "string" && value.trim()) lines.push(value.trim());
+  else if (Array.isArray(value)) {
+    for (const entry of value) {
+      if (typeof entry === "string" && entry.trim()) lines.push(entry.trim());
+      const record = asRecord(entry);
+      const text = stringField(record?.text) || stringField(record?.description) || stringField(record?.name);
+      if (text) lines.push(text);
+    }
   }
-  return lines;
+  return lines.map((line) => cancellationLabel(line)).filter((line) => line.length > 0);
 }
 
 function averageDayPrices(value: unknown, checkIn: string, checkOut: string): number | null {

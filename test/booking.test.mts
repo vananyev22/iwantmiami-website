@@ -184,6 +184,28 @@ test("a quote returns the itemized total and payment schedule", async () => {
   assert.equal(body.paymentSchedule.payments[0].whenContext, "confirmedAt");
 });
 
+test("guesty cancellation codes are returned as labels", async () => {
+  const response = await handleQuote(
+    quoteRequest({ listing: "verdant", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 2 }),
+    {
+      now: () => NOW,
+      client: {
+        createQuote: async () =>
+          quoteFixture([
+            {
+              ...plan(RATE_ID, 4700.8, invoice),
+              cancellationPolicy: ["semi_moderate", "Free cancellation 5 days before check-in"],
+            },
+          ]),
+        payouts: async () => ({ payments: [], holds: [] }),
+      },
+    },
+  );
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.deepEqual(body.cancellationPolicy, ["Semi-moderate", "Free cancellation 5 days before check-in"]);
+});
+
 test("the cheaper rate plan is selected", async () => {
   const response = await handleQuote(
     quoteRequest({ listing: "monarch", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 2 }),
@@ -243,6 +265,310 @@ test("summary money fields are used when invoice lines are empty", async () => {
     body.lineItems.map((item: { label: string }) => item.label),
     ["Accommodation", "Cleaning fee", "Fees", "Taxes"],
   );
+});
+
+test("a live Booking Engine quote reads the nested rate plan and money", async () => {
+  const response = await handleQuote(
+    quoteRequest({ slug: "verdant", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 5 }),
+    {
+      now: () => NOW,
+      client: {
+        createQuote: async (body) => {
+          assert.equal(body.listingId, VERDANT);
+          assert.equal(body.guestsCount, 5);
+          assert.equal(body.checkInDateLocalized, "2026-04-10");
+          return {
+            _id: QUOTE_ID,
+            createdAt: "2026-04-01T15:00:00.000Z",
+            expiresAt: "2026-04-02T15:00:00.000Z",
+            rates: {
+              ratePlans: [
+                {
+                  days: [
+                    { date: "2026-04-10", price: 1195, currency: "USD", basePrice: 1195, ratePlan: 0 },
+                    { date: "2026-04-11", price: 1195, currency: "USD", basePrice: 1195, ratePlan: 0 },
+                    { date: "2026-04-12", price: 1195, currency: "USD", basePrice: 1195, ratePlan: 0 },
+                  ],
+                  notApplicable: null,
+                  ratePlan: {
+                    name: "Standard",
+                    type: "standard",
+                    mealPlans: [],
+                    cancellationPolicy: "Free cancellation 5 days before check-in",
+                    _id: RATE_ID,
+                  },
+                  money: {
+                    _id: "675893fc41bd41000e0188f3",
+                    expiresAt: "2026-04-02T15:00:00.000Z",
+                    rateId: RATE_ID,
+                    money: {
+                      currency: "USD",
+                      fareAccommodation: 3585,
+                      fareCleaning: 495,
+                      totalFees: 80,
+                      subTotalPrice: 4700.8,
+                      hostPayout: 4700.8,
+                      totalTaxes: 540.8,
+                      invoiceItems: invoice,
+                    },
+                  },
+                },
+              ],
+            },
+          };
+        },
+        payouts: async (input) => {
+          assert.equal(input.total, 4700.8);
+          return { payments: [], holds: [] };
+        },
+      },
+    },
+  );
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.quoteId, QUOTE_ID);
+  assert.equal(body.ratePlanId, RATE_ID);
+  assert.notEqual(body.ratePlanId, "675893fc41bd41000e0188f3");
+  assert.equal(body.ratePlanName, "Standard");
+  assert.equal(body.total, 4700.8);
+  assert.equal(body.nightlyAverage, 1195);
+  assert.equal(body.currency, "USD");
+  assert.deepEqual(body.cancellationPolicy, ["Free cancellation 5 days before check-in"]);
+  assert.equal(body.lineItems[0].type, "accommodation");
+  assert.equal(body.lineItems[0].amount, 3585);
+});
+
+test("ratePlan.id is accepted when money stays on the plan", async () => {
+  const response = await handleQuote(
+    quoteRequest({ listing: "monarch", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 4 }),
+    {
+      now: () => NOW,
+      client: {
+        createQuote: async () => ({
+          _id: QUOTE_ID,
+          rates: {
+            ratePlans: [
+              {
+                ratePlan: {
+                  id: RATE_ID,
+                  name: "Flexible",
+                  cancellationPolicy: ["Cancel 14 days before check-in for a full refund."],
+                },
+                money: { currency: "USD", hostPayout: 4700.8, invoiceItems: invoice },
+              },
+            ],
+          },
+        }),
+        payouts: async () => ({ payments: [], holds: [] }),
+      },
+    },
+  );
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.ratePlanId, RATE_ID);
+  assert.equal(body.ratePlanName, "Flexible");
+  assert.equal(body.total, 4700.8);
+  assert.equal(body.cancellationPolicy[0].includes("14 days"), true);
+});
+
+test("a standard plan with no id uses Guesty's default rate plan", async () => {
+  const response = await handleQuote(
+    quoteRequest({ listing: "verdant", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 2 }),
+    {
+      now: () => NOW,
+      client: {
+        createQuote: async () => ({
+          _id: QUOTE_ID,
+          rates: {
+            ratePlans: [
+              {
+                notApplicable: { closed: false, minNights: false, cta: false, ctd: false },
+                ratePlan: { name: "Standard", type: "standard", active: true },
+                money: {
+                  _id: "675893fc41bd41000e0188f3",
+                  money: {
+                    currency: "USD",
+                    hostPayout: 14204.1,
+                    fareAccommodation: 12075,
+                    invoiceItems: [{ title: "Accommodation fare", amount: 12075, normalType: "AF" }],
+                  },
+                },
+              },
+            ],
+          },
+        }),
+        payouts: async () => ({ payments: [], holds: [] }),
+      },
+    },
+  );
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.ratePlanId, "default-rateplan-id");
+  assert.notEqual(body.ratePlanId, "675893fc41bd41000e0188f3");
+  assert.equal(body.total, 14204.1);
+  assert.equal(body.nightlyAverage, 4025);
+});
+
+test("top-level money and top-level rates quote without a rate plan id", async () => {
+  const moneyOnly = await handleQuote(
+    quoteRequest({ listing: "verdant", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 2 }),
+    {
+      now: () => NOW,
+      client: {
+        createQuote: async () => ({
+          _id: QUOTE_ID,
+          money: {
+            currency: "USD",
+            hostPayout: 2000,
+            fareAccommodation: 1500,
+            fareCleaning: 495,
+            totalFees: 80,
+            totalTaxes: 200,
+            invoiceItems: [],
+          },
+        }),
+        payouts: async () => ({ payments: [], holds: [] }),
+      },
+    },
+  );
+  const ratesOnly = await handleQuote(
+    quoteRequest({ listing: "monarch", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 2 }),
+    {
+      now: () => NOW,
+      client: {
+        createQuote: async () => ({
+          id: QUOTE_ID,
+          rates: {
+            currency: "USD",
+            hostPayout: 4100,
+            invoiceItems: [{ title: "Accommodation fare", amount: 4100, normalType: "AF" }],
+          },
+        }),
+        payouts: async () => ({ payments: [], holds: [] }),
+      },
+    },
+  );
+  const moneyBody = await moneyOnly.json();
+  const ratesBody = await ratesOnly.json();
+  assert.equal(moneyOnly.status, 200);
+  assert.equal(moneyBody.ratePlanId, "default-rateplan-id");
+  assert.equal(moneyBody.total, 2000);
+  assert.deepEqual(
+    moneyBody.lineItems.map((item: { label: string }) => item.label),
+    ["Accommodation", "Cleaning fee", "Fees", "Taxes"],
+  );
+  assert.equal(ratesOnly.status, 200);
+  assert.equal(ratesBody.ratePlanId, "default-rateplan-id");
+  assert.equal(ratesBody.total, 4100);
+  assert.equal(ratesBody.lineItems[0].amount, 4100);
+});
+
+test("a closed cheaper rate plan is skipped", async () => {
+  const response = await handleQuote(
+    quoteRequest({ listing: "monarch", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 2 }),
+    {
+      now: () => NOW,
+      client: {
+        createQuote: async () => ({
+          _id: QUOTE_ID,
+          rates: {
+            ratePlans: [
+              {
+                notApplicable: { closed: true, minNights: false },
+                ratePlan: { _id: "707f1f77bcf86cd799439099", name: "Closed special" },
+                money: {
+                  money: {
+                    currency: "USD",
+                    hostPayout: 1000,
+                    invoiceItems: [{ title: "Accommodation fare", amount: 1000, normalType: "AF" }],
+                  },
+                },
+              },
+              {
+                notApplicable: null,
+                ratePlan: { _id: RATE_ID, name: "Standard", type: "standard" },
+                money: { money: { currency: "USD", hostPayout: 4700.8, invoiceItems: invoice } },
+              },
+              {
+                ratePlan: { id: "707f1f77bcf86cd799439088", name: "Strict" },
+                money: {
+                  currency: "USD",
+                  hostPayout: 5100,
+                  invoiceItems: [{ title: "Accommodation fare", amount: 5100, normalType: "AF" }],
+                },
+              },
+            ],
+          },
+        }),
+        payouts: async () => ({ payments: [], holds: [] }),
+      },
+    },
+  );
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.ratePlanId, RATE_ID);
+  assert.equal(body.total, 4700.8);
+  assert.equal(body.ratePlanCount, 2);
+});
+
+test("a quote whose only rate plan is closed is unavailable", async () => {
+  const response = await handleQuote(
+    quoteRequest({ listing: "verdant", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 2 }),
+    {
+      now: () => NOW,
+      client: {
+        createQuote: async () => ({
+          _id: QUOTE_ID,
+          rates: {
+            ratePlans: [
+              {
+                notApplicable: { active: false, closed: true },
+                ratePlan: { _id: RATE_ID, name: "Standard", active: false },
+                money: { hostPayout: 4700.8, currency: "USD", invoiceItems: invoice },
+              },
+            ],
+          },
+        }),
+        payouts: async () => {
+          throw new Error("payouts should not run");
+        },
+      },
+    },
+  );
+  const body = await response.json();
+  assert.equal(response.status, 409);
+  assert.equal(body.code, "unavailable");
+});
+
+test("several custom plans with no ids are still rejected", async () => {
+  const response = await handleQuote(
+    quoteRequest({ listing: "verdant", checkIn: "2026-04-10", checkOut: "2026-04-13", guests: 2 }),
+    {
+      now: () => NOW,
+      client: {
+        createQuote: async () => ({
+          _id: QUOTE_ID,
+          rates: {
+            ratePlans: [
+              {
+                name: "Flexible",
+                money: { hostPayout: 100, currency: "USD", invoiceItems: [{ title: "Accommodation fare", amount: 100, normalType: "AF" }] },
+              },
+              {
+                name: "Strict",
+                money: { hostPayout: 200, currency: "USD", invoiceItems: [{ title: "Accommodation fare", amount: 200, normalType: "AF" }] },
+              },
+            ],
+          },
+        }),
+        payouts: async () => ({ payments: [], holds: [] }),
+      },
+    },
+  );
+  const body = await response.json();
+  assert.equal(response.status, 502);
+  assert.equal(body.code, "upstream");
+  assert.equal(body.message, "The quote did not include a rate plan.");
 });
 
 const guest = { firstName: "Ana", lastName: "Lopez", email: "Ana@Example.com", phone: "+1 305 555 0100" };

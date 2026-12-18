@@ -1,5 +1,5 @@
 import { prettyDate } from "./dates.js";
-import { esc, money } from "./format.js";
+import { cancellationLabel, esc, money } from "./format.js";
 
 export function renderQuote(container, quote) {
   if (!container) return;
@@ -13,7 +13,7 @@ export function renderQuote(container, quote) {
   const nightly = typeof quote.nightlyAverage === "number"
     ? `<p class="fineprint">${quote.nights} nights · about ${money(quote.nightlyAverage, quote.currency)} a night before fees and taxes</p>`
     : "";
-  const policy = (quote.cancellationPolicy || []).map((line) => `<li>${esc(line)}</li>`).join("");
+  const policy = (quote.cancellationPolicy || []).map((line) => `<li>${esc(cancellationLabel(line))}</li>`).join("");
   const coupon = quote.couponRequested && !quote.couponApplied
     ? `<p class="form-error">That coupon was not applied. You can continue without it or try another code.</p>`
     : "";
