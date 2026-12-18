@@ -159,7 +159,7 @@ function footer(home) {
         <a href="${esc(site.guideUrl)}" rel="noopener noreferrer">Explore Miami</a>
         <a href="${href("#contact")}">Contact</a>
         <a href="${href("#about")}">About Us</a>
-        <a href="${home ? "#book" : "/#book"}">Book Direct</a>
+        <a href="${home ? "#top" : "/"}"${home ? " data-scroll-top" : ""}>Book Direct</a>
       </nav>
       <div class="footer-contact">
         <span>CONTACT</span>
@@ -315,7 +315,7 @@ ${header(true)}
       <div class="actions">
         <a class="btn" href="${esc(site.guideUrl)}" rel="noopener noreferrer">Explore Miami
           ${ARROW}</a>
-        <a class="text-link" href="#book">Check Availability
+        <a class="text-link" href="#top" data-scroll-top>Check Availability
           ${ARROW}</a>
       </div>
     </div>
@@ -397,7 +397,7 @@ ${header(true)}
       <p class="eyebrow">The iWantMiami Experience</p>
       <h2 class="display" id="cta-title">More Than a Stay.<br>It's a State of Mind.</h2>
       <p>More space. More privacy. More Miami. Our homes give you the freedom to relax, reconnect, and experience the city on your terms.</p>
-      <a class="btn btn-light" href="#book">Check Availability
+      <a class="btn btn-light" href="#top" data-scroll-top>Check Availability
         ${ARROW}</a>
     </div>
   </section>
