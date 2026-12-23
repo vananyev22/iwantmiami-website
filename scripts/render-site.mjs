@@ -166,7 +166,7 @@ function footer(home) {
         <a href="mailto:${esc(site.supportEmail)}">${esc(site.supportEmail)}</a>
       </div>
     </div>
-    <p class="footer-legal">© <span id="year">2026</span> iWantMiami. All rights reserved.</p>
+    <p class="footer-legal">© <span id="year">2026</span> iWantMiami. All rights reserved. <a href="/privacy">Privacy Policy</a> <a href="/sms-terms">SMS Terms</a></p>
   </div>
 </footer>`;
 }
@@ -702,6 +702,139 @@ ${scripts(
 )}`;
 }
 
+function legalShell({ title, description, path, heading, lead, body, moduleSrc = "/js/page.js" }) {
+  return `${head({
+    title,
+    description,
+    path,
+    image: "/images/hero-monarch.jpg",
+    data: { "@context": "https://schema.org", "@type": "WebPage", name: title, url: `${site.origin}${path}` },
+  })}
+<body>
+${header(false)}
+<main id="main" class="wrap legal">
+  <p class="crumb"><a href="/">iWantMiami</a> / ${esc(heading)}</p>
+  <p class="eyebrow">Requin Hospitality LLC</p>
+  <h1 class="display">${esc(heading)}</h1>
+  <p class="legal-lead">${lead}</p>
+  ${body}
+</main>
+${footer(false)}
+${scripts(moduleSrc)}`;
+}
+
+function smsOptInPage() {
+  const title = "Cleaner & Contractor SMS Opt-In | iWantMiami";
+  const description =
+    "Contracted cleaning and operations staff for Requin Hospitality LLC (iWantMiami) can opt in to operational SMS from (844) 699-9922.";
+  const body = `<div class="legal-body">
+    <p>Contracted cleaning and operations staff for Requin Hospitality LLC, doing business as iWantMiami, can opt in to receive operational SMS notifications from ${esc(site.smsNumber)}. These messages cover short-term rental turnover cleaning job offers, YES/NO acceptance confirmations, and day-before reminders for Miami properties The Verdant and The Monarch.</p>
+    <p>This program is for contracted staff only. It is not a guest marketing list. Consent is not a condition of contracting with Requin Hospitality LLC.</p>
+  </div>
+  <section class="optin-confirm" id="sms-opt-in-confirm" tabindex="-1" hidden>
+    <p class="eyebrow">Opt-in received</p>
+    <h2>You are opted in</h2>
+    <p>Thank you. If you opted in, iWantMiami Cleaner Operations may send operational SMS from ${esc(site.smsNumber)}. Reply HELP for help or STOP to opt out. Message and data rates may apply.</p>
+    <p><a class="btn" href="/">Back to iWantMiami</a></p>
+  </section>
+  <form class="optin-card" id="sms-opt-in-form" novalidate>
+    <h2>SMS opt-in</h2>
+    <div class="stack-field">
+      <label for="sms-full-name">Full Name</label>
+      <input id="sms-full-name" name="fullName" autocomplete="name" required>
+    </div>
+    <div class="stack-field">
+      <label for="sms-phone">Mobile Phone Number</label>
+      <input id="sms-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 305 555 0100" required>
+    </div>
+    <div class="optin-consent">
+      <input id="sms-consent" name="consent" type="checkbox" value="yes">
+      <label for="sms-consent">I agree to receive operational SMS from Requin Hospitality LLC (iWantMiami) at the mobile number above, sent from ${esc(site.smsNumber)}. Messages include turnover cleaning job offers, YES/NO acceptance confirmations, and day-before reminders for The Verdant and The Monarch. Message frequency is up to 10 messages/month. Message and data rates may apply. Reply HELP for help or STOP to opt out. See our <a href="/privacy">Privacy Policy</a> and <a href="/sms-terms">SMS Terms</a>.</label>
+    </div>
+    <p id="sms-opt-in-error" class="form-error" role="alert" hidden></p>
+    <button class="btn" type="submit">Opt in to SMS ${ARROW}</button>
+  </form>`;
+  return legalShell({
+    title,
+    description,
+    path: "/sms-opt-in",
+    heading: "Cleaner & Contractor SMS Opt-In",
+    lead: "Operational text messages for contracted cleaning and operations staff.",
+    body,
+    moduleSrc: "/js/sms-opt-in.js",
+  });
+}
+
+function privacyPage() {
+  const title = "Privacy Policy | iWantMiami";
+  const description =
+    "Privacy Policy for Requin Hospitality LLC (DBA iWantMiami), including how mobile numbers and SMS opt-in data are handled.";
+  const body = `<div class="legal-body">
+    <p>This Privacy Policy describes how ${esc(site.legalName)}, doing business as iWantMiami, collects and uses information on this website and in the iWantMiami Cleaner Operations SMS program.</p>
+    <h2>Who we are</h2>
+    <p>${esc(site.legalName)} (DBA iWantMiami)<br>${esc(site.legalAddress)}<br>Email: <a href="mailto:${esc(site.complianceEmail)}">${esc(site.complianceEmail)}</a></p>
+    <h2>Information we collect</h2>
+    <p>When guests request a stay, we collect booking details such as name, email, phone number, stay dates, and payment authorization handled by our booking and payment providers. When contracted cleaning or operations staff use the SMS opt-in page, we collect full name, mobile phone number, and SMS consent.</p>
+    <h2>How we use information</h2>
+    <p>We use guest information to respond to booking requests, operate stays at The Verdant and The Monarch, and provide customer support. We use staff mobile numbers and consent records to send operational SMS: turnover cleaning job offers, YES/NO acceptance confirmations, and day-before reminders.</p>
+    <h2>SMS and mobile information</h2>
+    <p>Mobile phone numbers, SMS opt-in data, and consent will not be shared with, sold to, or rented to third parties or affiliates for marketing or promotional purposes.</p>
+    <p>We use service providers, including our SMS platform, only to deliver operational messages and operate this website. Those providers may process the data solely to provide that service.</p>
+    <h2>How to contact us</h2>
+    <p>Questions about this policy or SMS consent can be sent to <a href="mailto:${esc(site.complianceEmail)}">${esc(site.complianceEmail)}</a>. You can also reply HELP to any program message, or STOP to opt out.</p>
+    <p>See the <a href="/sms-terms">SMS Terms &amp; Conditions</a> for program details.</p>
+  </div>`;
+  return legalShell({
+    title,
+    description,
+    path: "/privacy",
+    heading: "Privacy Policy",
+    lead: `${esc(site.legalName)} (DBA iWantMiami)`,
+    body,
+  });
+}
+
+function smsTermsPage() {
+  const title = "SMS Terms & Conditions | iWantMiami";
+  const description =
+    "SMS Terms for iWantMiami Cleaner Operations, the operational messaging program of Requin Hospitality LLC.";
+  const body = `<div class="legal-body">
+    <p>These SMS Terms &amp; Conditions apply to the <strong>${esc(site.smsProgramName)}</strong> program operated by ${esc(site.legalName)} (DBA iWantMiami).</p>
+    <h2>Program name</h2>
+    <p>${esc(site.smsProgramName)} (${esc(site.legalName)})</p>
+    <h2>Who can receive messages</h2>
+    <p>Contracted cleaning and operations staff who opt in on the <a href="/sms-opt-in">SMS opt-in page</a> may receive texts from ${esc(site.smsNumber)} about turnover work at The Verdant and The Monarch in Miami.</p>
+    <h2>Message types</h2>
+    <ul>
+      <li>Turnover cleaning job offers</li>
+      <li>YES/NO acceptance confirmations</li>
+      <li>Scheduling reminders, including day-before reminders</li>
+    </ul>
+    <h2>Message frequency</h2>
+    <p>Message frequency varies by bookings, typically 2–10 messages/month.</p>
+    <h2>Rates</h2>
+    <p>Message and data rates may apply.</p>
+    <h2>Opt out</h2>
+    <p>Reply STOP at any time to opt out. After you send STOP, we will confirm that you have been unsubscribed and will send no further program messages unless you opt in again.</p>
+    <h2>Help</h2>
+    <p>Reply HELP or email <a href="mailto:${esc(site.complianceEmail)}">${esc(site.complianceEmail)}</a> for help.</p>
+    <h2>Carriers</h2>
+    <p>Carriers are not liable for delayed or undelivered messages.</p>
+    <h2>Privacy</h2>
+    <p>Read our <a href="/privacy">Privacy Policy</a> for how mobile numbers, SMS opt-in data, and consent are handled. Mobile phone numbers, SMS opt-in data, and consent will not be shared with, sold to, or rented to third parties or affiliates for marketing or promotional purposes.</p>
+    <h2>Contact</h2>
+    <p>${esc(site.legalName)} (DBA iWantMiami)<br>${esc(site.legalAddress)}<br><a href="mailto:${esc(site.complianceEmail)}">${esc(site.complianceEmail)}</a></p>
+  </div>`;
+  return legalShell({
+    title,
+    description,
+    path: "/sms-terms",
+    heading: "SMS Terms & Conditions",
+    lead: `${esc(site.smsProgramName)} (${esc(site.legalName)})`,
+    body,
+  });
+}
+
 function missingPage() {
   const title = "Page not found | iWantMiami";
   const description = "That page is not on iWantMiami. Visit the homes or search availability.";
@@ -744,7 +877,7 @@ function robots() {
 }
 
 function sitemap() {
-  const urls = ["/", "/verdant", "/monarch"]
+  const urls = ["/", "/verdant", "/monarch", "/sms-opt-in", "/privacy", "/sms-terms"]
     .map(
       (path) => `  <url>\n    <loc>${site.origin}${path}</loc>\n    <lastmod>${catalog.verifiedOn}</lastmod>\n  </url>`,
     )
@@ -757,21 +890,33 @@ const pages = {
   "site/verdant/index.html": propertyPage(verdant),
   "site/monarch/index.html": propertyPage(monarch),
   "site/checkout/index.html": checkoutPage(),
+  "site/sms-opt-in/index.html": smsOptInPage(),
+  "site/privacy/index.html": privacyPage(),
+  "site/sms-terms/index.html": smsTermsPage(),
   "site/404.html": missingPage(),
   "site/robots.txt": robots(),
   "site/sitemap.xml": sitemap(),
   "site/js/site-config.js": siteConfig(),
 };
 
+const compliancePages = new Set([
+  "site/sms-opt-in/index.html",
+  "site/privacy/index.html",
+  "site/sms-terms/index.html",
+]);
 const forbidden = [/hello@iwantmiami\.com/i, /guestybookings/i, /requin/i, /class="badge"/, />NEW</, /Up to 14/i, /4 Bathrooms/];
 for (const [file, html] of Object.entries(pages)) {
-  const hit = forbidden.find((pattern) => pattern.test(html));
+  const patterns = compliancePages.has(file) ? forbidden.filter((pattern) => pattern.source !== "requin") : forbidden;
+  const hit = patterns.find((pattern) => pattern.test(html));
   if (hit) throw new Error(`${file} contains forbidden content ${hit}`);
 }
 
 await mkdir("site/verdant", { recursive: true });
 await mkdir("site/monarch", { recursive: true });
 await mkdir("site/checkout", { recursive: true });
+await mkdir("site/sms-opt-in", { recursive: true });
+await mkdir("site/privacy", { recursive: true });
+await mkdir("site/sms-terms", { recursive: true });
 await mkdir("site/js", { recursive: true });
 await Promise.all(Object.entries(pages).map(([file, html]) => writeFile(file, html)));
 console.log(`Rendered ${Object.keys(pages).length} site files.`);

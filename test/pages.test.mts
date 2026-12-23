@@ -74,7 +74,15 @@ test("public pages use the verified facts, links, and SEO", async () => {
   assert.match(robots, /Disallow: \/api\//);
   assert.match(sitemap, /https:\/\/iwantmiami\.netlify\.app\/verdant/);
   assert.match(sitemap, /https:\/\/iwantmiami\.netlify\.app\/monarch/);
+  assert.match(sitemap, /https:\/\/iwantmiami\.netlify\.app\/sms-opt-in/);
+  assert.match(sitemap, /https:\/\/iwantmiami\.netlify\.app\/privacy/);
+  assert.match(sitemap, /https:\/\/iwantmiami\.netlify\.app\/sms-terms/);
   assert.equal(sitemap.includes("/checkout"), false);
+  assert.match(home, /href="\/privacy">Privacy Policy/);
+  assert.match(home, /href="\/sms-terms">SMS Terms/);
+  assert.match(toml, /from = "\/sms-opt-in"/);
+  assert.match(toml, /from = "\/privacy"/);
+  assert.match(toml, /from = "\/sms-terms"/);
   assert.match(config, /6adf32ef5bfd3c8686bb5caa/);
   assert.equal(config.includes("6ad2dbc52015c00012f91eaf"), false);
   assert.match(env, /GUESTY_PAYMENT_PROVIDER_ID=6adf32ef5bfd3c8686bb5caa/);
@@ -88,13 +96,76 @@ test("published files do not contain private or leftover placeholder text", asyn
     ...(await files(path.join(root, "data"))),
     path.join(root, "README.md"),
   ];
-  const banned = [/hello@iwantmiami\.com/i, /guestybookings/i, /requin/i, /wifi password/i, /door code/i];
+  const banned = [/hello@iwantmiami\.com/i, /guestybookings/i, /wifi password/i, /door code/i];
+  const requin = /requin/i;
+  const requinAllowed = new Set([
+    path.join(root, "data/site.json"),
+    path.join(root, "site/sms-opt-in/index.html"),
+    path.join(root, "site/privacy/index.html"),
+    path.join(root, "site/sms-terms/index.html"),
+  ]);
   for (const file of names) {
     const body = await readFile(file, "utf8");
     for (const pattern of banned) {
       assert.equal(pattern.test(body), false, `${path.relative(root, file)} matched ${pattern}`);
     }
+    if (!requinAllowed.has(file)) {
+      assert.equal(requin.test(body), false, `${path.relative(root, file)} matched ${requin}`);
+    }
   }
+});
+
+test("compliance pages publish SMS opt-in, privacy, and terms for Twilio review", async () => {
+  const optIn = await text("site/sms-opt-in/index.html");
+  const privacy = await text("site/privacy/index.html");
+  const terms = await text("site/sms-terms/index.html");
+  const optInJs = await text("site/js/sms-opt-in.js");
+
+  assert.match(optIn, /rel="canonical" href="https:\/\/iwantmiami\.netlify\.app\/sms-opt-in"/);
+  assert.match(optIn, /Requin Hospitality LLC/);
+  assert.match(optIn, /iWantMiami/);
+  assert.match(optIn, /\(844\) 699-9922/);
+  assert.match(optIn, /turnover cleaning job offers/);
+  assert.match(optIn, /YES\/NO acceptance confirmations/);
+  assert.match(optIn, /day-before reminders/);
+  assert.match(optIn, /The Verdant/);
+  assert.match(optIn, /The Monarch/);
+  assert.match(optIn, /Full Name/);
+  assert.match(optIn, /Mobile Phone Number/);
+  assert.match(optIn, /id="sms-consent"[^>]*type="checkbox"/);
+  assert.equal(/id="sms-consent"[^>]*checked/.test(optIn), false);
+  assert.match(optIn, /up to 10 messages\/month/);
+  assert.match(optIn, /Message and data rates may apply/);
+  assert.match(optIn, /Reply HELP for help or STOP to opt out/);
+  assert.match(optIn, /href="\/privacy"/);
+  assert.match(optIn, /href="\/sms-terms"/);
+  assert.match(optIn, /\/js\/sms-opt-in\.js/);
+  assert.match(optInJs, /preventDefault/);
+  assert.match(await text("site/css/site.css"), /\.optin-card\[hidden\]/);
+
+  assert.match(privacy, /rel="canonical" href="https:\/\/iwantmiami\.netlify\.app\/privacy"/);
+  assert.match(privacy, /Requin Hospitality LLC/);
+  assert.match(privacy, /DBA iWantMiami/);
+  assert.match(privacy, /7901 4th St N, Ste 300, St\. Petersburg, FL 33702/);
+  assert.match(privacy, /vadim@iwantmiami\.com/);
+  assert.match(
+    privacy,
+    /Mobile phone numbers, SMS opt-in data, and consent will not be shared with, sold to, or rented to third parties or affiliates for marketing or promotional purposes\./,
+  );
+
+  assert.match(terms, /rel="canonical" href="https:\/\/iwantmiami\.netlify\.app\/sms-terms"/);
+  assert.match(terms, /iWantMiami Cleaner Operations/);
+  assert.match(terms, /Requin Hospitality LLC/);
+  assert.match(terms, /Turnover cleaning job offers/);
+  assert.match(terms, /YES\/NO acceptance confirmations/);
+  assert.match(terms, /Scheduling reminders/);
+  assert.match(terms, /typically 2–10 messages\/month/);
+  assert.match(terms, /Message and data rates may apply/);
+  assert.match(terms, /Reply STOP at any time to opt out/);
+  assert.match(terms, /Reply HELP or email/);
+  assert.match(terms, /vadim@iwantmiami\.com/);
+  assert.match(terms, /Carriers are not liable for delayed or undelivered messages/);
+  assert.match(terms, /href="\/privacy"/);
 });
 
 test("every amenity is grouped once and the pool table stays with entertainment", async () => {
@@ -267,6 +338,9 @@ test("check availability returns to the top of the homepage", async () => {
     await text("site/verdant/index.html"),
     await text("site/monarch/index.html"),
     await text("site/checkout/index.html"),
+    await text("site/sms-opt-in/index.html"),
+    await text("site/privacy/index.html"),
+    await text("site/sms-terms/index.html"),
     await text("site/404.html"),
   ];
   for (const page of [home, ...others]) {
