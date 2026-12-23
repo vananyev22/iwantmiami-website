@@ -4,5 +4,10 @@
   "supportEmail": "support@iwantmiami.com",
   "guideUrl": "https://iwantmiami-guide.netlify.app/",
   "paymentProviderId": "6adf32ef5bfd3c8686bb5caa",
-  "locale": "en_US"
+  "locale": "en_US",
+  "legalName": "Requin Hospitality LLC",
+  "legalAddress": "7901 4th St N, Ste 300, St. Petersburg, FL 33702",
+  "complianceEmail": "vadim@iwantmiami.com",
+  "smsNumber": "(844) 699-9922",
+  "smsProgramName": "iWantMiami Cleaner Operations"
 }
