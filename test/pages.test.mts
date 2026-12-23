@@ -141,6 +141,7 @@ test("compliance pages publish SMS opt-in, privacy, and terms for Twilio review"
   assert.match(optIn, /href="\/sms-terms"/);
   assert.match(optIn, /\/js\/sms-opt-in\.js/);
   assert.match(optInJs, /preventDefault/);
+  assert.match(await text("site/css/site.css"), /\.optin-card\[hidden\]/);
 
   assert.match(privacy, /rel="canonical" href="https:\/\/iwantmiami\.netlify\.app\/privacy"/);
   assert.match(privacy, /Requin Hospitality LLC/);

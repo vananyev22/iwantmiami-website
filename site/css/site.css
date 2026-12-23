@@ -273,6 +273,7 @@ h1, h2, h3 { text-wrap: balance; }
 .legal-body p, .legal-body li { margin: 0; color: #2E302B; font-size: 17px; line-height: 1.65; }
 .legal-body ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
 .optin-card { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 4px; }
+.optin-card[hidden] { display: none !important; }
 .optin-card h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: 32px; font-weight: 500; }
 .optin-consent { display: flex; gap: 12px; align-items: flex-start; margin: 8px 0 16px; }
 .optin-consent input { width: 18px; height: 18px; margin-top: 4px; flex: none; accent-color: var(--green); }
